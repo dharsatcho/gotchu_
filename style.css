@@ -182,7 +182,7 @@ img.layer[src] { pointer-events: none; }
   border: 0;
   background: transparent;
   color: #115d44;
-  font: 500 1.4vw/1.1 CUPE, monospace;
+  font: 500 max(12px, 1.9vw)/1 CUPE, monospace;
   border-radius: 0;
 }
 .application-field input::placeholder { color: #0f584c; opacity: 1; text-transform: lowercase; }
@@ -206,7 +206,7 @@ img.layer[src] { pointer-events: none; }
   width: 100%;
   margin: 0;
   text-align: center;
-  font: 500 max(11px, 1.15vw)/1.4 CUPE, monospace;
+  font: 500 max(13px, 1.4vw)/1.4 CUPE, monospace;
 }
 #cursor { animation: cursor-walk 12s ease-in-out infinite alternate; }
 @keyframes cursor-walk {
