@@ -578,7 +578,7 @@ function setupApplication() {
         return;
       }
       form.reset();
-      status.textContent = 'Заявка отправлена.';
+      status.textContent = 'Спасибо! Заявка принята.';
     } catch {
       status.textContent = 'Не удалось отправить заявку. Попробуй ещё раз.';
     } finally {
