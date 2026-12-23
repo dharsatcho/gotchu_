@@ -1,0 +1,9 @@
+{
+  "name": "gotchu-landing",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node deploy/build.mjs",
+    "deploy": "npx --yes wrangler@4 deploy && npx --yes wrangler@4 d1 migrations apply gotchu-applications --remote"
+  }
+}

@@ -3,24 +3,15 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
+import { applicationByteLimit, insertApplicationSql, parseApplication } from './applications.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const dataDirectory = resolve(root, process.env.DATA_DIR || '.data');
 await mkdir(dataDirectory, { recursive: true, mode: 0o700 });
 const database = new DatabaseSync(resolve(dataDirectory, 'applications.sqlite'));
-database.exec(`
-  PRAGMA busy_timeout = 5000;
-  CREATE TABLE IF NOT EXISTS applications (
-    id INTEGER PRIMARY KEY,
-    first_field TEXT NOT NULL,
-    second_field TEXT NOT NULL,
-    consent INTEGER NOT NULL CHECK (consent = 1),
-    submitted_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-  ) STRICT;
-`);
-const saveApplication = database.prepare(
-  'INSERT INTO applications (first_field, second_field, consent) VALUES (?, ?, 1)'
-);
+database.exec('PRAGMA busy_timeout = 5000;');
+database.exec(await readFile(new URL('migrations/0001_applications.sql', import.meta.url), 'utf8'));
+const saveApplication = database.prepare(insertApplicationSql);
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -51,33 +42,17 @@ async function submitApplication(request, response) {
   let length = 0;
   for await (const chunk of request.iterator({ destroyOnReturn: false })) {
     length += chunk.length;
-    if (length > 4096) {
+    if (length > applicationByteLimit) {
       request.resume();
       return sendJson(response, 413, { error: 'Заявка слишком большая.' });
     }
     chunks.push(chunk);
   }
 
-  let application;
-  try {
-    application = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  } catch {
-    return sendJson(response, 400, { error: 'Не удалось прочитать заявку.' });
-  }
+  const application = parseApplication(Buffer.concat(chunks).toString('utf8'));
+  if (application.error) return sendJson(response, application.status, { error: application.error });
 
-  const firstField = typeof application?.firstField === 'string' ? application.firstField.trim() : '';
-  const secondField = typeof application?.secondField === 'string' ? application.secondField.trim() : '';
-  if (!firstField || !secondField || firstField.length > 254 || secondField.length > 254) {
-    return sendJson(response, 422, { error: 'Заполни оба поля. В каждом должно быть до 254 символов.' });
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(secondField)) {
-    return sendJson(response, 422, { error: 'Проверь адрес электронной почты.' });
-  }
-  if (application.consent !== true) {
-    return sendJson(response, 422, { error: 'Подтверди согласие на обработку данных.' });
-  }
-
-  const result = saveApplication.run(firstField, secondField);
+  const result = saveApplication.run(application.firstField, application.secondField);
   sendJson(response, 201, { id: Number(result.lastInsertRowid) });
 }
 

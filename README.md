@@ -19,3 +19,17 @@ sqlite3 -header -column .data/applications.sqlite 'SELECT id, first_field AS nam
 ## Соцсети
 
 Добавь ссылки на профили в объект `socialUrls` в `app.js`. Иконки расположены слева направо в порядке Telegram, TikTok, Дзен, Threads.
+
+## Публикация на Cloudflare
+
+Для проекта Workers подключи этот репозиторий и ветку `main`. Команды сборки и публикации в настройках Workers Builds — `npm run build` и `npm run deploy`. Сборка копирует в `dist` только файлы, которые нужны браузеру. При публикации Wrangler подключает базу `gotchu-applications`, затем применяет миграцию.
+
+В панели Cloudflare открой **Storage & databases → D1 → gotchu-applications**. Просмотреть заявки можно в таблице `applications` или через запрос:
+
+```sql
+SELECT first_field AS name, second_field AS email, submitted_at
+FROM applications
+ORDER BY id DESC;
+```
+
+Заявки из локального SQLite и заявки с опубликованного сайта хранятся отдельно.
