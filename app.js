@@ -589,14 +589,6 @@ function setupApplication() {
   form.addEventListener('input', () => { status.textContent = ''; });
 }
 
-const socialUrls = { telegram: '', tiktok: '', dzen: '', threads: '' };
-document.querySelectorAll('.social-link').forEach(link => {
-  const url = socialUrls[link.dataset.social];
-  if (!url) return;
-  link.href = url;
-  link.removeAttribute('aria-disabled');
-});
-
 setupHero();
 setupScrollEffects();
 setupWriting().catch(console.error);

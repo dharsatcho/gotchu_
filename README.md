@@ -18,7 +18,7 @@ sqlite3 -header -column .data/applications.sqlite 'SELECT id, first_field AS nam
 
 ## Соцсети
 
-Добавь ссылки на профили в объект `socialUrls` в `app.js`. Иконки расположены слева направо в порядке Telegram, TikTok, Дзен, Threads.
+Ссылки на Telegram, Дзен и Threads находятся в секции `#social` файла `index.html`.
 
 ## Публикация на Cloudflare
 

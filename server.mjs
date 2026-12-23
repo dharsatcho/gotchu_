@@ -75,7 +75,7 @@ const server = createServer(async (request, response) => {
     const filename = resolve(root, '.' + publicPath);
     const assetsRoot = resolve(root, 'assets') + sep;
     const contentType = mimeTypes[extname(filename)];
-    const isPublic = ['/index.html', '/style.css', '/app.js'].includes(publicPath)
+    const isPublic = ['/index.html', '/privacy.html', '/style.css', '/app.js'].includes(publicPath)
       || (filename.startsWith(assetsRoot) && !filename.startsWith(dataDirectory + sep));
     if (!isPublic || !contentType) return sendJson(response, 404, { error: 'Страница не найдена.' });
 

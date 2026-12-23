@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f584c">
   <title>Gotchu</title>
-  <link rel="stylesheet" href="style.css?v=faq-spacing">
-  <script src="app.js?v=faq-manual" defer></script>
+  <link rel="stylesheet" href="style.css?v=social-links">
+  <script src="app.js?v=social-links" defer></script>
 </head>
 <body>
 <main id="landing">
@@ -86,17 +86,17 @@
 <form id="application-form" method="post">
 <img class="layer " id="email-decoration" src="assets/email-decoration.svg" alt="" draggable="false" style="--x:64.722222vw;--y:21.180556vw;--w:0.555556vw;--h:3.750000vw">
 <img class="layer " id="email-decoration-dot" src="assets/email-decoration-dot.svg" alt="" draggable="false" style="--x:64.166667vw;--y:23.819444vw;--w:0.555556vw;--h:0.555556vw">
-<img class="layer " id="consent-text" src="assets/consent-text.svg" alt="Я даю согласие на обработку персональных данных на условиях, изложенных в Политике конфиденциальности" draggable="false" style="--x:32.777778vw;--y:30.104167vw;--w:37.500000vw;--h:3.333333vw">
+<a class="layer hit" id="consent-policy" href="privacy.html" aria-label="Я даю согласие на обработку персональных данных на условиях, изложенных в Политике конфиденциальности" style="--x:32.777778vw;--y:30.104167vw;--w:37.500000vw;--h:3.333333vw"><img src="assets/consent-text.svg" alt="" draggable="false"></a>
 <img class="layer " id="application-heading" src="assets/application-heading.svg" alt="получи ранний доступ к сервису, определяющему твое время" draggable="false" style="--x:17.500000vw;--y:7.777778vw;--w:64.722222vw;--h:5.555556vw">
 <div class="layer application-field text-field" style="--x:28.125000vw;--y:18.958333vw;--w:43.750000vw;--h:3.750000vw"><input name="firstField" type="text" aria-label="Введите имя" autocomplete="name" maxlength="254" placeholder=" " required></div>
 <div class="layer application-field email-field" style="--x:28.125000vw;--y:23.819444vw;--w:43.750000vw;--h:3.750000vw"><input name="secondField" type="email" aria-label="Введите почту" autocomplete="email" maxlength="254" placeholder=" " required></div>
-<label class="layer consent-control" style="--x:28.125000vw;--y:30.138889vw;--w:43.750000vw;--h:3.472222vw"><input type="checkbox" name="consent" required aria-label="Я даю согласие на обработку персональных данных"></label>
+<label class="layer consent-control" style="--x:28.125000vw;--y:30.138889vw;--w:2.222222vw;--h:2.222222vw"><input type="checkbox" name="consent" required aria-label="Я даю согласие на обработку персональных данных"></label>
 <button class="layer hit" type="submit" aria-label="Отправить заявку" style="--x:38.750000vw;--y:36.666667vw;--w:22.500000vw;--h:3.750000vw"><img src="assets/application-submit.svg" alt="" draggable="false" ></button>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>
 </section>
 <section class="screen" id="social" aria-label="Соцсети" style="--top:446.180556vw;--height:53.819444vw">
-<img class="layer " id="social-panel" src="assets/social-panel.svg" alt="" draggable="false" style="--x:20.625000vw;--y:3.611111vw;--w:58.750000vw;--h:18.402778vw">
+<img class="layer " id="social-panel" src="assets/social-panel.svg?v=3-icons" alt="" draggable="false" style="--x:20.625000vw;--y:3.611111vw;--w:58.750000vw;--h:18.402778vw">
 <img class="layer " id="footer-edge" src="assets/footer-edge.svg" alt="" draggable="false" style="--x:0.000000vw;--y:24.097222vw;--w:100.000000vw;--h:13.055556vw">
 <img class="layer " id="footer-background" src="assets/footer-background.svg" alt="" draggable="false" style="--x:0.000000vw;--y:37.152778vw;--w:100.000000vw;--h:16.666667vw">
 <img class="layer " id="footer-logo" src="assets/footer-logo.svg" alt="Gotchu" draggable="false" style="--x:13.125000vw;--y:40.091688vw;--w:69.437502vw;--h:10.937500vw">
@@ -104,10 +104,9 @@
 <a class="layer hit" aria-label="О нас" href="#about" style="--x:31.805556vw;--y:19.444444vw;--w:4.166667vw;--h:2.569444vw"></a>
 <a class="layer hit" aria-label="Наши преимущества" href="#benefits" style="--x:38.750000vw;--y:19.444444vw;--w:14.305556vw;--h:2.569444vw"></a>
 <a class="layer hit" aria-label="Оставить заявку" href="#application" style="--x:55.833333vw;--y:19.444444vw;--w:12.430556vw;--h:2.569444vw"></a>
-<a class="layer hit social-link" role="link" aria-disabled="true" data-social="telegram" aria-label="Telegram" style="--x:20.625000vw;--y:3.611111vw;--w:13.611111vw;--h:13.611111vw"></a>
-<a class="layer hit social-link" role="link" aria-disabled="true" data-social="tiktok" aria-label="TikTok" style="--x:35.625000vw;--y:3.611111vw;--w:13.611111vw;--h:13.611111vw"></a>
-<a class="layer hit social-link" role="link" aria-disabled="true" data-social="dzen" aria-label="Дзен" style="--x:50.694444vw;--y:3.611111vw;--w:13.611111vw;--h:13.611111vw"></a>
-<a class="layer hit social-link" role="link" aria-disabled="true" data-social="threads" aria-label="Threads" style="--x:65.763889vw;--y:3.611111vw;--w:13.611111vw;--h:13.611111vw"></a>
+<a class="layer hit social-link" aria-label="Telegram" href="https://t.me/gotchu_planning" style="--x:28.159722vw;--y:3.611111vw;--w:13.611111vw;--h:13.611111vw"></a>
+<a class="layer hit social-link" aria-label="Дзен" href="https://dzen.ru/gotchu" style="--x:43.159722vw;--y:3.611111vw;--w:13.680556vw;--h:13.611111vw"></a>
+<a class="layer hit social-link" aria-label="Threads" href="https://www.threads.com/@gotchu_planning?igshid=NTc4MTIwNjQ2YQ==" style="--x:58.229167vw;--y:3.611111vw;--w:13.611111vw;--h:13.611111vw"></a>
 </section>
 </main>
 </body>
