@@ -1,13 +1,16 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const vw = value => `${value / 14.4}vw`;
+const assetVersion = new URL(document.currentScript.src).searchParams.get('v');
 
 class DesignArt extends HTMLElement {
   static observedAttributes = ['src'];
   static assets = new Map();
 
   static load(url) {
-    const source = new URL(url, document.baseURI).href;
+    const assetUrl = new URL(url, document.baseURI);
+    if (assetVersion) assetUrl.searchParams.set('v', assetVersion);
+    const source = assetUrl.href;
     if (!this.assets.has(source)) {
       const asset = fetch(source).then(async response => {
         if (!response.ok) throw new Error(`Не удалось загрузить ${source}`);
