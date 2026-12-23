@@ -2,6 +2,57 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const vw = value => `${value / 14.4}vw`;
 
+class DesignArt extends HTMLElement {
+  static observedAttributes = ['src'];
+  static assets = new Map();
+
+  static load(url) {
+    const source = new URL(url, document.baseURI).href;
+    if (!this.assets.has(source)) {
+      const asset = fetch(source).then(async response => {
+        if (!response.ok) throw new Error(`Не удалось загрузить ${source}`);
+        const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
+        if (svg.localName !== 'svg') throw new Error(`Некорректный SVG ${source}`);
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.style.display = 'block';
+        svg.style.width = '100%';
+        svg.style.height = '100%';
+        return svg;
+      }).catch(error => {
+        this.assets.delete(source);
+        throw error;
+      });
+      this.assets.set(source, asset);
+    }
+    return this.assets.get(source);
+  }
+
+  get src() { return this.getAttribute('src'); }
+  set src(value) { this.setAttribute('src', value); }
+
+  connectedCallback() {
+    if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
+    this.render();
+  }
+
+  attributeChangedCallback(name, previous, current) {
+    if (this.shadowRoot && this.isConnected && previous !== current) this.render();
+  }
+
+  async render() {
+    const source = this.src;
+    if (!source) return;
+    try {
+      const svg = await DesignArt.load(source);
+      if (this.src === source) this.shadowRoot.replaceChildren(svg.cloneNode(true));
+    } catch (error) {
+      console.error(error);
+    }
+  }
+}
+
+customElements.define('design-art', DesignArt);
+
 function setupHero() {
   const hero = document.querySelector('#home');
   const ball = document.querySelector('#ball_game');
@@ -274,11 +325,6 @@ function setupPets() {
   const cards = [...document.querySelectorAll('.pet-card')];
   const description = document.querySelector('#gav-description');
   const section = document.querySelector('#pets');
-  const descriptions = {
-    gav: 'Строгий тип, который будет часто напоминать о дедлайнах',
-    bomb: 'Резкий друг, который часто ругается и взрывается',
-    puh: 'Мягкий помощник, который будет бережно напоминать отдохнуть'
-  };
   const positions = [
     { x: 264, y: 179, w: 270, h: 351 },
     { x: 566, y: 148, w: 308, h: 413 },
@@ -292,10 +338,9 @@ function setupPets() {
   const duration = 900;
   const easing = 'cubic-bezier(.25,.65,.3,1)';
 
-  for (const name of Object.keys(descriptions)) {
+  for (const { dataset: { pet: name } } of cards) {
     for (const state of ['active', 'muted', 'description']) {
-      const preload = new Image();
-      preload.src = `assets/${name}-${state}.svg`;
+      DesignArt.load(`assets/${name}-${state}.svg`).catch(console.error);
     }
   }
 
@@ -330,7 +375,7 @@ function setupPets() {
       const slot = (index - selected + 4) % 3;
       const { x, y, w, h } = positions[slot];
       const origin = positions[index];
-      const image = card.querySelector('img');
+      const image = card.querySelector('design-art');
       const name = card.dataset.pet;
       const wrap = Math.abs(slot - oldSlot) === 2;
       if (animate && wrap) {
@@ -366,7 +411,6 @@ function setupPets() {
       }).finished);
     }
     description.src = `assets/${name}-description.svg`;
-    description.alt = descriptions[name];
 
     await Promise.all(animations);
     switching = false;
@@ -458,7 +502,7 @@ function setupSliders() {
 function setupPageTurn() {
   const scene = document.querySelector('#how');
   const handle = document.querySelector('#turn-page');
-  const pages = [...scene.querySelectorAll('.how-pages img')];
+  const pages = [...scene.querySelectorAll('.how-pages design-art')];
   let page = 0;
   let pointer = null;
   let startX = 0;

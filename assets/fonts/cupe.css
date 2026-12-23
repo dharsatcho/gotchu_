@@ -1,0 +1,7 @@
+@font-face {
+  font-family: CUPE;
+  src: url("cupe-medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
