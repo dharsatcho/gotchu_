@@ -65,17 +65,11 @@
   }
   #mobile-about { overflow: clip; }
   .m-writing { pointer-events: none; }
-  .m-writing-reveal {
+  .m-writing-line {
     position: absolute;
     top: calc(185 * var(--m));
-    inset-inline: 0;
-    height: calc(46.224 * var(--m));
-    clip-path: inset(0 0 0 calc(18 * var(--m)));
-    animation: m-writing-reveal 5s ease-in-out infinite;
-  }
-  .m-writing-line {
     display: flex;
-    height: 100%;
+    height: calc(46.224 * var(--m));
     width: max-content;
     animation: m-writing-scroll 2.8s linear infinite;
   }
@@ -83,24 +77,13 @@
   .m-writing-pencil {
     position: absolute;
     top: calc(96 * var(--m));
-    left: calc(18 * var(--m));
+    left: calc(168 * var(--m));
     width: calc(114 * var(--m));
     height: calc(114 * var(--m));
-    animation: m-pencil-write 5s ease-in-out infinite;
   }
 
   @keyframes m-writing-scroll {
     to { transform: translateX(calc(-123.28 * var(--m))); }
-  }
-  @keyframes m-writing-reveal {
-    0% { clip-path: inset(0 0 0 calc(210 * var(--m))); }
-    85%, 100% { clip-path: inset(0 0 0 calc(18 * var(--m))); }
-  }
-  @keyframes m-pencil-write {
-    0% { transform: translateX(calc(192 * var(--m))); opacity: 0; }
-    10% { opacity: 1; }
-    85% { transform: translateX(0); opacity: 1; }
-    100% { transform: translateY(calc(-12 * var(--m))); opacity: 0; }
   }
   .m-pet-deck {
     position: absolute;
@@ -320,7 +303,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .m-background > div, #mobile-new, .m-writing-line, .m-writing-pencil, .m-writing-reveal, #mobile-cursor, #mobile-how-arrow, .m-how-pointer { animation: none; }
+    .m-background > div, #mobile-new, .m-writing-line, #mobile-cursor, #mobile-how-arrow, .m-how-pointer { animation: none; }
     .m-pet, .m-answer { transition-duration: 0s; }
   }
 }

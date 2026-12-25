@@ -104,14 +104,16 @@ function setupHero(mobile = false) {
     context.fillStyle = '#EDEDCA';
     context.font = '500 240px CUPE';
     const rows = [
-      { x: 15.6, y: 125.422, letters: [['G', 0], ['O', 120], ['T', 220.8]] },
-      { x: 9.6, y: 242.422, letters: [['C', 0], ['H', 120], ['U', 232.8]] },
+      [['G', 0], ['O', 120], ['T', 220.8]],
+      [['C', 0], ['H', 120], ['U', 232.8]],
     ];
-    for (const row of rows) {
-      for (const [letter, offset] of row.letters) {
-        const letterX = row.x + offset;
-        context.fillText(letter, letterX, row.y);
-        const firstY = row.y - 105.422;
+    for (const [index, logo] of logos.entries()) {
+      const rowX = parseFloat(logo.style.getPropertyValue('--x'));
+      const firstY = parseFloat(logo.style.getPropertyValue('--y'));
+      const baseline = firstY + 105.422;
+      for (const [letter, offset] of rows[index]) {
+        const letterX = rowX + offset;
+        context.fillText(letter, letterX, baseline);
         for (let column = 0; column < 7; column += 1) {
           for (let line = 0; line < 7; line += 1) {
             const cellX = letterX + column * cellSize;
