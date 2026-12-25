@@ -11,6 +11,14 @@ class DesignArt extends HTMLElement {
     const assetUrl = new URL(url, document.baseURI);
     if (assetVersion) assetUrl.searchParams.set('v', assetVersion);
     const source = assetUrl.href;
+    if (assetUrl.pathname.endsWith('.png')) {
+      const image = new Image();
+      image.src = source;
+      image.alt = '';
+      image.draggable = false;
+      image.style.cssText = 'display:block;width:100%;height:100%';
+      return Promise.resolve(image);
+    }
     if (!this.assets.has(source)) {
       const asset = fetch(source).then(async response => {
         if (!response.ok) throw new Error(`Не удалось загрузить ${source}`);

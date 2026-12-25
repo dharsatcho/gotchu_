@@ -84,7 +84,7 @@
     left: calc(8 * var(--writing-unit));
     width: calc(616 * var(--writing-unit));
     height: calc(64 * var(--writing-unit));
-    background: url(../writings.svg) repeat-x var(--ink-offset, 0px) 0 / calc(616 * var(--writing-unit)) 100%;
+    background: url(png/writings.png) repeat-x var(--ink-offset, 0px) 0 / calc(616 * var(--writing-unit)) 100%;
     clip-path: inset(0 0 0 var(--ink-mask, calc(455 * var(--writing-unit))));
   }
   .m-writing-mask {
@@ -184,14 +184,14 @@
     appearance: none;
     width: calc(206 * var(--m));
     height: calc(28 * var(--m));
-    background: url(benefit-thumb.svg) center / 100% 100% no-repeat;
+    background: url(png/benefit-thumb.png) center / 100% 100% no-repeat;
     border: 0;
     border-radius: 0;
   }
   .m-benefit-range::-moz-range-thumb {
     width: calc(206 * var(--m));
     height: calc(28 * var(--m));
-    background: url(benefit-thumb.svg) center / 100% 100% no-repeat;
+    background: url(png/benefit-thumb.png) center / 100% 100% no-repeat;
     border: 0;
     border-radius: 0;
   }
@@ -266,7 +266,7 @@
     right: calc(5 * var(--m));
     width: calc(23 * var(--m));
     height: calc(143 * var(--m));
-    background: url(faq-thumb.svg) center / 100% 100% no-repeat;
+    background: url(png/faq-thumb.png) center / 100% 100% no-repeat;
     transform: translateY(calc(var(--progress, 0) * 149 * var(--m)));
   }
   .m-faq-range {
@@ -308,7 +308,7 @@
     background: var(--cream);
     cursor: pointer;
   }
-  .m-consent-check input:checked { background: url(../consent-checked.svg) center / 100% 100%; }
+  .m-consent-check input:checked { background: url(png/consent-checked.png) center / 100% 100%; }
   .m-form-status {
     position: absolute;
     top: calc(345 * var(--m));
