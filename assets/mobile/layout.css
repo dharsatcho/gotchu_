@@ -38,12 +38,18 @@
     position: absolute;
     inset: -15% 0;
     background: url(../background_animation.png) repeat;
-    background-size: calc(3513 * var(--m)) calc(var(--pattern-height) * var(--m));
+    background-size: calc(var(--pattern-width, 3513) * var(--m)) calc(var(--pattern-height) * var(--m));
     background-position: calc(var(--pattern-x, 0) * var(--m)) calc(var(--pattern-y, 0) * var(--m));
     translate: 0 var(--mobile-parallax, 0px);
-    animation: m-background-drift 84s linear infinite;
+    animation: m-background-drift var(--pattern-duration, 84s) linear infinite;
   }
-  .m-background-hero { height: 100%; --pattern-height: 1076; --pattern-y: -101; }
+  .m-background-hero {
+    height: 100%;
+    --pattern-height: 1076;
+    --pattern-width: var(--pattern-height);
+    --pattern-y: -101;
+    --pattern-duration: 26s;
+  }
   .m-background-middle { height: calc(1318 * var(--m) + var(--cta-extension)); --pattern-height: 1614; --pattern-x: -1576; }
   .m-background-tail {
     top: calc(3812 * var(--m) + var(--cta-extension));
@@ -52,7 +58,7 @@
     --pattern-x: -1576;
   }
   @keyframes m-background-drift {
-    to { background-position-x: calc((var(--pattern-x, 0) - 3513) * var(--m)); }
+    to { background-position-x: calc((var(--pattern-x, 0) - var(--pattern-width, 3513)) * var(--m)); }
   }
   #mobile-new { animation: m-new-pulse 1.8s ease-in-out infinite alternate; transition: opacity .65s ease; }
   #mobile-home.game-started #mobile-new { opacity: 0; }
