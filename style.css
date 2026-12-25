@@ -16,7 +16,8 @@ button, input { font: inherit; }
   --faq-travel: 212vw;
   position: relative;
   width: 100vw;
-  height: calc(500vw + var(--faq-travel));
+  --social-drop: 5vw;
+  height: calc(500vw + var(--faq-travel) + var(--social-drop));
   overflow: clip;
   isolation: isolate;
 }
@@ -114,6 +115,7 @@ img.layer[src] { pointer-events: none; }
   height: var(--faq-panel-height);
 }
 #application, #social { top: calc(var(--top) + var(--faq-travel)); }
+#social { translate: 0 var(--social-drop); }
 #faq-scroll { overflow: hidden; overflow-anchor: none; }
 .faq-track {
   display: grid;
