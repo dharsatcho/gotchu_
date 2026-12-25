@@ -116,6 +116,8 @@ img.layer[src] { pointer-events: none; }
 }
 #application, #social { top: calc(var(--top) + var(--faq-travel)); }
 #social { translate: 0 var(--social-drop); }
+#social-panel, #social > a { top: calc(var(--y) + 1.25vw); }
+#footer-background { top: calc(var(--y) - 1px); height: calc(var(--h) + 1px); }
 #faq-scroll { overflow: hidden; overflow-anchor: none; }
 .faq-track {
   display: grid;
