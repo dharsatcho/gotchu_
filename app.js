@@ -551,7 +551,7 @@ function setupSliders() {
 }
 
 function setupPageTurn(scene = document.querySelector('#how'), handle = document.querySelector('#turn-page')) {
-  const pages = [...scene.querySelectorAll('.how-pages design-art')];
+  const pages = [...scene.querySelectorAll('.how-pages > *')];
   let page = 0;
   let pointer = null;
   let startX = 0;

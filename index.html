@@ -20,8 +20,8 @@
   <title>Gotchu</title>
   <link rel="stylesheet" href="assets/fonts/cupe.css">
   <link rel="stylesheet" href="style.css?v=form-type-size">
-  <link rel="stylesheet" href="assets/mobile/layout.css?v=mobile-layout-fixes">
-  <script src="app.js?v=mobile-layout-fixes" defer></script>
+  <link rel="stylesheet" href="assets/mobile/layout.css?v=mobile-detail-fixes">
+  <script src="app.js?v=mobile-detail-fixes" defer></script>
 </head>
 <body>
 <main id="landing">
@@ -187,7 +187,20 @@
 <a class="hit m-layer" style="--x:87;--y:244;--w:186;--h:34" href="#application" aria-label="Оставить заявку"><design-art src="assets/mobile/early-button.svg"></design-art></a>
 </section>
 <section class="m-section" id="mobile-how" style="--height:685" aria-label="Как работает сервис" >
-<div class="how-pages"><design-art src="assets/mobile/how-1.svg" class="how-current"></design-art><design-art src="assets/mobile/how-2.svg" hidden aria-hidden="true"></design-art><design-art src="assets/mobile/how-3.svg" hidden aria-hidden="true"></design-art></div>
+<div class="how-pages">
+  <div class="m-how-page how-current">
+    <design-art src="assets/mobile/how-1.svg"></design-art>
+    <img class="m-layer m-how-pointer" style="--x:219.8;--y:377.3;--w:82.5;--h:82.5" src="assets/mobile/cursor.svg" alt="" draggable="false">
+  </div>
+  <div class="m-how-page" hidden aria-hidden="true">
+    <design-art src="assets/mobile/how-2.svg"></design-art>
+    <img class="m-layer m-how-pointer" style="--x:219.8;--y:377.3;--w:82.5;--h:82.5" src="assets/mobile/cursor.svg" alt="" draggable="false">
+  </div>
+  <div class="m-how-page" hidden aria-hidden="true">
+    <design-art src="assets/mobile/how-3.svg"></design-art>
+    <img class="m-layer m-how-pointer m-how-pencil" style="--x:220;--y:365;--w:102;--h:102" src="assets/mobile/how-pencil.svg" alt="" draggable="false">
+  </div>
+</div>
 <img class="m-layer" id="mobile-how-arrow" style="--x:219;--y:592;--w:83;--h:78" src="assets/mobile/how-arrow.svg" alt="" draggable="false">
 <img class="m-layer" id="mobile-how-corner" style="--x:296.04;--y:592.289;--w:63.96;--h:85.52" src="assets/mobile/how-corner.svg" alt="" draggable="false">
 <button class="hit m-layer" style="--x:204;--y:583;--w:156;--h:102" type="button" id="mobile-turn-page" aria-label="Перелистнуть следующий шаг"></button>
@@ -200,25 +213,25 @@
 <div class="m-faq-thumb" aria-hidden="true"></div><input class="m-faq-range" type="range" min="0" max="1000" value="0" aria-label="Прокрутить вопросы"></div></div>
 </section>
 <section class="m-section" id="mobile-application" style="--height:468" aria-label="Регистрация" >
-<design-art src="assets/mobile/application-heading.svg" class="m-layer" style="--x:24;--y:79.5;--w:250;--h:50" role="img" aria-label="Получить ранний доступ"></design-art>
+<h2 class="m-layer m-application-title" style="--x:24;--y:75;--w:280;--h:60">Получи ранний<br>доступ</h2>
 <form id="mobile-application-form">
 <input class="m-field m-layer" style="--x:24;--y:158;--w:311.58;--h:28.42" name="firstField" type="text" autocomplete="name" aria-label="Введите имя" placeholder="Введите имя" maxlength="254" required>
 <input class="m-field m-layer" style="--x:24;--y:194.84;--w:311.58;--h:28.42" name="secondField" type="email" autocomplete="email" aria-label="Введите почту" placeholder="Введите почту" maxlength="254" required>
 <label class="m-layer m-consent-check" style="--x:16;--y:238;--w:43;--h:43"><input type="checkbox" name="consent" aria-label="Я даю согласие на обработку персональных данных" required></label>
-<a class="hit m-layer" style="--x:67;--y:245.875;--w:267.75;--h:29" href="privacy.html" aria-label="Политика конфиденциальности"><design-art src="assets/mobile/consent.svg"></design-art></a>
+<a class="m-layer m-consent-policy" style="--x:67;--y:245.875;--w:269;--h:33" href="privacy.html">Я&nbsp;даю согласие на&nbsp;обработку персональных данных на&nbsp;условиях, изложенных в&nbsp;Политике конфиденциальности</a>
 <button class="hit m-layer" style="--x:87;--y:300;--w:186;--h:34" type="submit" aria-label="Отправить заявку"><design-art src="assets/application-submit.svg"></design-art></button>
 <p class="m-form-status" role="status" aria-live="polite"></p></form>
 </section>
-<section class="m-section" id="mobile-social" style="--height:579" aria-label="Соцсети" >
-<design-art src="assets/mobile/social.svg" class="m-layer" aria-hidden="true" style="--x:24;--y:68;--w:312;--h:92"></design-art>
-<a class="hit m-layer" style="--x:24;--y:68;--w:92;--h:92" href="https://t.me/gotchu_planning" aria-label="Telegram"></a>
-<a class="hit m-layer" style="--x:134;--y:68;--w:92;--h:92" href="https://dzen.ru/gotchu" aria-label="Дзен"></a>
-<a class="hit m-layer" style="--x:244;--y:68;--w:92;--h:92" href="https://www.threads.com/@gotchu_planning?igshid=NTc4MTIwNjQ2YQ==" aria-label="Threads"></a>
+<section class="m-section" id="mobile-social" style="--height:611" aria-label="Соцсети" >
+<design-art src="assets/mobile/social.svg" class="m-layer" aria-hidden="true" style="--x:24;--y:100;--w:312;--h:92"></design-art>
+<a class="hit m-layer" style="--x:24;--y:100;--w:92;--h:92" href="https://t.me/gotchu_planning" aria-label="Telegram"></a>
+<a class="hit m-layer" style="--x:134;--y:100;--w:92;--h:92" href="https://dzen.ru/gotchu" aria-label="Дзен"></a>
+<a class="hit m-layer" style="--x:244;--y:100;--w:92;--h:92" href="https://www.threads.com/@gotchu_planning?igshid=NTc4MTIwNjQ2YQ==" aria-label="Threads"></a>
 <div class="m-footer-cream"></div>
-<design-art src="assets/mobile/footer-edge.svg" class="m-layer" style="--x:0;--y:166.999;--w:360;--h:105.906" aria-hidden="true"></design-art>
-<design-art src="assets/mobile/footer-got.svg" class="m-layer" style="--x:23.013;--y:319.417;--w:305.89;--h:98.583" role="img" aria-label="Got"></design-art>
-<design-art src="assets/mobile/footer-chu.svg" class="m-layer" style="--x:17.38;--y:429.002;--w:317.157;--h:98.583" role="img" aria-label="Chu"></design-art>
-<design-art src="assets/mobile/cursor.svg" class="m-layer" style="--x:238;--y:358;--w:82.5;--h:82.499" aria-hidden="true" id="mobile-cursor"></design-art>
+<design-art src="assets/mobile/footer-edge.svg" class="m-layer" style="--x:0;--y:198.999;--w:360;--h:105.906" aria-hidden="true"></design-art>
+<design-art src="assets/mobile/footer-got.svg" class="m-layer" style="--x:23.013;--y:351.417;--w:305.89;--h:98.583" role="img" aria-label="Got"></design-art>
+<design-art src="assets/mobile/footer-chu.svg" class="m-layer" style="--x:17.38;--y:461.002;--w:317.157;--h:98.583" role="img" aria-label="Chu"></design-art>
+<design-art src="assets/mobile/cursor.svg" class="m-layer" style="--x:238;--y:390;--w:82.5;--h:82.499" aria-hidden="true" id="mobile-cursor"></design-art>
 </section>
 </main>
 </body>
