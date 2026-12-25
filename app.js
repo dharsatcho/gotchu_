@@ -674,6 +674,7 @@ function setupApplication(form = document.querySelector('#application-form')) {
       }
       form.reset();
       status.textContent = 'Спасибо! Заявка принята.';
+      if (form.id === 'mobile-application-form') status.scrollIntoView({ block: 'nearest' });
     } catch {
       status.textContent = 'Не удалось отправить заявку. Попробуй ещё раз.';
     } finally {
@@ -774,8 +775,7 @@ function setupMobileLanding() {
     faqRange.parentElement.style.setProperty('--progress', progress);
     const cta = signupScene.getBoundingClientRect();
     const writing = reducedMotion.matches ? 1 : clamp((innerHeight * .74 - cta.top) / (cta.height * .69), 0, 1);
-    signupScene.style.setProperty('--pencil-offset', 222 * (1 - writing));
-    signupScene.style.setProperty('--pencil-reveal', `${(1 - writing) * 100}%`);
+    signupScene.style.setProperty('--stroke-start', `calc(${312 * (1 - writing)} * var(--m))`);
     if (!reducedMotion.matches) {
       page.querySelectorAll('.m-background').forEach(band => {
         const bounds = band.getBoundingClientRect();

@@ -20,8 +20,8 @@
   <title>Gotchu</title>
   <link rel="stylesheet" href="assets/fonts/cupe.css">
   <link rel="stylesheet" href="style.css?v=form-type-size">
-  <link rel="stylesheet" href="assets/mobile/layout.css?v=mobile-mirrored-writing">
-  <script src="app.js?v=mobile-mirrored-writing" defer></script>
+  <link rel="stylesheet" href="assets/mobile/layout.css?v=mobile-centered">
+  <script src="app.js?v=mobile-centered" defer></script>
 </head>
 <body>
 <main id="landing">
@@ -144,7 +144,7 @@
 <design-art src="assets/mobile/about-rule.svg" class="m-layer" style="--x:24;--y:259;--w:4;--h:169" aria-hidden="true"></design-art>
 <design-art src="assets/mobile/about-copy.svg" class="m-layer" style="--x:34.746;--y:259.5;--w:297;--h:92" role="img" aria-label="gotchu — приложение-планировщик для молодых людей, которые откладывают дела из-за перегруза, усталости"></design-art>
 <design-art src="assets/mobile/about-copy-end.svg" class="m-layer" style="--x:34;--y:374.5;--w:237;--h:50.5" role="img" aria-label="или сильного страха сделать недостаточно хорошо."></design-art>
-<div class="m-writing m-layer" style="--x:0;--y:441;--w:360;--h:190" aria-hidden="true">
+<div class="m-writing m-layer" style="--x:0;--y:430;--w:475;--h:250" aria-hidden="true">
   <div class="m-writing-line"></div>
   <div class="m-writing-mask"></div>
   <img class="m-writing-pencil" src="assets/pencil-about.svg" alt="" draggable="false">
@@ -153,8 +153,8 @@
 <section class="m-section" id="mobile-pets" style="--height:605" aria-label="Выбор помощников" >
 <design-art src="assets/mobile/pets-heading.svg" class="m-layer" style="--x:58.5;--y:56;--w:240;--h:60" role="img" aria-label="выбор помощников"></design-art>
 <div class="m-pet-deck" aria-live="off"><div class="m-pet is-current" aria-hidden="false"><design-art src="assets/mobile/gav.svg"></design-art><p class="m-pet-copy">Строгий тип, который будет часто напоминать о дедлайнах</p></div><div class="m-pet" aria-hidden="true"><design-art src="assets/bomb-active.svg"></design-art><p class="m-pet-copy">Резкий друг, который часто ругается и взрывается</p></div><div class="m-pet" aria-hidden="true"><design-art src="assets/puh-active.svg"></design-art><p class="m-pet-copy">Мягкий помощник, который будет бережно напоминать отдохнуть</p></div></div>
-<button class="hit m-layer" style="--x:24;--y:261;--w:40;--h:54" type="button" data-mobile-pet="-1" aria-label="Предыдущий помощник"><design-art src="assets/mobile/pet-prev.svg"></design-art></button>
-<button class="hit m-layer" style="--x:296;--y:261;--w:40;--h:54" type="button" data-mobile-pet="1" aria-label="Следующий помощник"><design-art src="assets/mobile/pet-next.svg"></design-art></button>
+<button class="hit m-layer" style="--x:24;--y:245;--w:40;--h:54" type="button" data-mobile-pet="-1" aria-label="Предыдущий помощник"><design-art src="assets/mobile/pet-prev.svg"></design-art></button>
+<button class="hit m-layer" style="--x:296;--y:245;--w:40;--h:54" type="button" data-mobile-pet="1" aria-label="Следующий помощник"><design-art src="assets/mobile/pet-next.svg"></design-art></button>
 </section>
 <section class="m-section" id="mobile-benefits" style="--height:775" aria-label="Наши преимущества" >
 <div class="m-background m-background-middle" aria-hidden="true"><div></div></div>
@@ -183,12 +183,14 @@
 </div>
 <input class="m-benefit-range" type="range" min="0" max="3" value="0" aria-label="Прокрутить преимущества"></div>
 </section>
-<section class="m-section" id="mobile-early-access" style="--height:458" aria-label="Ранний доступ" >
-<design-art src="assets/mobile/cta-logo.svg" class="m-layer" style="--x:24.988;--y:116.133;--w:305.525;--h:48.125" role="img" aria-label="Gotchu"></design-art>
-<design-art src="assets/mobile/cta-copy.svg" class="m-layer" style="--x:24.988;--y:186.32;--w:261.25;--h:25" role="img" aria-label="Вычеркивай дела, совмещая их с заботой о себе"></design-art>
-<design-art src="assets/mobile/cta-line.svg" class="m-layer" style="--x:24;--y:189;--w:312;--h:5" aria-hidden="true" id="mobile-cta-line"></design-art>
-<design-art src="assets/mobile/cta-pencil.svg" class="m-layer" style="--x:23.999;--y:80;--w:113.949;--h:113.948" aria-hidden="true" id="mobile-cta-pencil"></design-art>
-<a class="hit m-layer" style="--x:87;--y:244;--w:186;--h:34" href="#application" aria-label="Оставить заявку"><design-art src="assets/mobile/early-button.svg"></design-art></a>
+<section class="m-section" id="mobile-early-access" style="--height:458" aria-label="Ранний доступ">
+<div class="m-cta-content">
+<design-art src="assets/mobile/cta-logo.svg" class="m-layer" style="--x:27.2375;--y:36.133;--w:305.525;--h:48.125" role="img" aria-label="Gotchu"></design-art>
+<design-art src="assets/mobile/cta-copy.svg" class="m-layer" style="--x:49.375;--y:106.32;--w:261.25;--h:25" role="img" aria-label="Вычеркивай дела, совмещая их с заботой о себе"></design-art>
+<design-art src="assets/mobile/cta-line.svg" class="m-layer" style="--x:24;--y:109;--w:312;--h:5" aria-hidden="true" id="mobile-cta-line"></design-art>
+<design-art src="assets/mobile/cta-pencil.svg" class="m-layer" style="--x:23.999;--y:0;--w:113.949;--h:113.948" aria-hidden="true" id="mobile-cta-pencil"></design-art>
+<a class="hit m-layer" style="--x:87;--y:164;--w:186;--h:34" href="#application" aria-label="Оставить заявку"><design-art src="assets/mobile/early-button.svg"></design-art></a>
+</div>
 </section>
 <section class="m-section" id="mobile-how" style="--height:685" aria-label="Как работает сервис" >
 <div class="how-pages">
@@ -226,16 +228,16 @@
 <button class="hit m-layer" style="--x:87;--y:300;--w:186;--h:34" type="submit" aria-label="Отправить заявку"><design-art src="assets/application-submit.svg"></design-art></button>
 <p class="m-form-status" role="status" aria-live="polite"></p></form>
 </section>
-<section class="m-section" id="mobile-social" style="--height:736" aria-label="Соцсети" >
-<design-art src="assets/mobile/social.svg" class="m-layer" aria-hidden="true" style="--x:24;--y:225;--w:312;--h:92"></design-art>
-<a class="hit m-layer" style="--x:24;--y:225;--w:92;--h:92" href="https://t.me/gotchu_planning" aria-label="Telegram"></a>
-<a class="hit m-layer" style="--x:134;--y:225;--w:92;--h:92" href="https://dzen.ru/gotchu" aria-label="Дзен"></a>
-<a class="hit m-layer" style="--x:244;--y:225;--w:92;--h:92" href="https://www.threads.com/@gotchu_planning?igshid=NTc4MTIwNjQ2YQ==" aria-label="Threads"></a>
+<section class="m-section" id="mobile-social" style="--height:586" aria-label="Соцсети" >
+<design-art src="assets/mobile/social.svg" class="m-layer" aria-hidden="true" style="--x:24;--y:75;--w:312;--h:92"></design-art>
+<a class="hit m-layer" style="--x:24;--y:75;--w:92;--h:92" href="https://t.me/gotchu_planning" aria-label="Telegram"></a>
+<a class="hit m-layer" style="--x:134;--y:75;--w:92;--h:92" href="https://dzen.ru/gotchu" aria-label="Дзен"></a>
+<a class="hit m-layer" style="--x:244;--y:75;--w:92;--h:92" href="https://www.threads.com/@gotchu_planning?igshid=NTc4MTIwNjQ2YQ==" aria-label="Threads"></a>
 <div class="m-footer-cream"></div>
-<design-art src="assets/mobile/footer-edge.svg" class="m-layer" style="--x:0;--y:323.999;--w:360;--h:105.906" aria-hidden="true"></design-art>
-<design-art src="assets/mobile/footer-got.svg" class="m-layer" style="--x:23.013;--y:476.417;--w:305.89;--h:98.583" role="img" aria-label="Got"></design-art>
-<design-art src="assets/mobile/footer-chu.svg" class="m-layer" style="--x:17.38;--y:586.002;--w:317.157;--h:98.583" role="img" aria-label="Chu"></design-art>
-<design-art src="assets/mobile/cursor.svg" class="m-layer" style="--x:238;--y:515;--w:82.5;--h:82.499" aria-hidden="true" id="mobile-cursor"></design-art>
+<design-art src="assets/mobile/footer-edge.svg" class="m-layer" style="--x:0;--y:173.999;--w:360;--h:105.906" aria-hidden="true"></design-art>
+<design-art src="assets/mobile/footer-got.svg" class="m-layer" style="--x:23.013;--y:326.417;--w:305.89;--h:98.583" role="img" aria-label="Got"></design-art>
+<design-art src="assets/mobile/footer-chu.svg" class="m-layer" style="--x:17.38;--y:436.002;--w:317.157;--h:98.583" role="img" aria-label="Chu"></design-art>
+<design-art src="assets/mobile/cursor.svg" class="m-layer" style="--x:238;--y:365;--w:82.5;--h:82.499" aria-hidden="true" id="mobile-cursor"></design-art>
 </section>
 </main>
 </body>
