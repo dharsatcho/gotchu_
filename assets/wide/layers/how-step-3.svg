@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="801" viewBox="0 0 1440 801" fill="none">
+<image href="assets/wide/png/how-step-3.png" x="0" y="0" width="1440" height="801" preserveAspectRatio="none" /><style>
+@media (prefers-reduced-motion:no-preference) {
+  [id="Group 706"], [id="Group 857"], [id="Group 883"] {
+    transform-box: fill-box; transform-origin: center; animation: sway 1.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+</style><g id="Group 892">
+<g id="Group 894">
+<text x="630.0000" y="272.0000" fill="#0F584C" textLength="595.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="40.0000">выписываешь свои задачи на день</text><text x="630.0000" y="305.0000" fill="#0F584C" textLength="497.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="40.0000">и расставляешь приоритеты.</text>
+<text x="636.0000" y="220.0000" fill="#EDEDCA" textLength="425.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="40.0000">работа с планированием</text>
+</g>
+<text x="1165.0000" y="653.0000" fill="#1D4883" textLength="144.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="48.0000">потяни</text>
+<text x="512.0000" y="278.0000" fill="#0F584C" textLength="100.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="200.0000">3</text>
+<g id="Group 880">
+<text x="172.7460" y="284.0000" fill="#EDEDCA" textLength="136.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="28.0000">10 декабря</text>
+<g id="Group 845">
+<text x="153.9960" y="334.0000" fill="#EDEDCA" textLength="127.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="20.0000">помыть посуду</text>
+</g>
+<text x="153.9960" y="354.0000" fill="#483785" textLength="122.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="20.0000">эссе по англу</text>
+<text x="163.9960" y="421.0000" fill="#483785" textLength="127.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="20.0000">подарок олеся</text>
+<text x="153.9960" y="484.0000" fill="#483785" textLength="126.2500" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="20.0000">письмо артрук</text>
+<g id="Group 842">
+<text x="153.9960" y="374.0000" fill="#EDEDCA" textLength="136.2500" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="20.0000">стирка цветное</text>
+</g>
+<text x="163.9960" y="441.0000" fill="#483785" textLength="117.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="20.0000">подарок ваня</text>
+<text x="153.9960" y="504.0000" fill="#483785" textLength="117.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="20.0000">дизайн магаз</text>
+<g id="Group 843">
+<text x="153.9960" y="397.0000" fill="#EDEDCA" textLength="97.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="20.0000">подарки нг</text>
+</g>
+<g id="Group 844">
+<text x="153.9960" y="462.0000" fill="#EDEDCA" textLength="116.2500" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="20.0000">готовка ужин</text>
+</g>
+</g>
+<g id="Group 883"><image data-animated="true" href="assets/wide/png/how-step-3-883.png" x="292.99609375" y="367" width="260" height="260.0001220703125" /></g><g id="Group 706"><image data-animated="true" href="assets/wide/png/how-step-3-706.png" x="1199.9805798944099" y="647.005859375" width="135.19562398657854" height="126.5804328282411" /></g><text x="126.0200" y="124.0000" fill="#EDEDCA" textLength="912.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="100.0000">как работает сервис</text>
+</g>
+</svg>

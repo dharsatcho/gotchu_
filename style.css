@@ -49,7 +49,7 @@ img.layer[src] { pointer-events: none; }
   animation: background-pan 76s linear infinite;
 }
 .background-band.mirrored > div {
-  background-image: url("assets/background_animation-mirrored.svg");
+  background-image: url("assets/wide/png/background_animation-mirrored.png");
 }
 @keyframes background-pan { to { background-position-x: -226.666667vw; } }
 
@@ -87,7 +87,7 @@ img.layer[src] { pointer-events: none; }
 #about design-art { pointer-events: auto; }
 #writings, #writings-mask, #pencil-about { z-index: 1; }
 #writings {
-  background: url("assets/writings.svg") repeat-x var(--ink-offset, 0vw) 0 / 42.777778vw 100%;
+  background: url("assets/wide/png/writings.png") repeat-x var(--ink-offset, 0vw) 0 / 42.777778vw 100%;
   clip-path: inset(0 0 0 var(--ink-mask, 31.6vw));
 }
 #writings-mask { background: var(--cream); }
@@ -199,7 +199,7 @@ img.layer[src] { pointer-events: none; }
   background: var(--cream);
   cursor: pointer;
 }
-.consent-control input:checked { background: url("assets/consent-checked.svg") center / 100% 100%; }
+.consent-control input:checked { background: url("assets/wide/png/consent-checked.png") center / 100% 100%; }
 .form-status {
   position: absolute;
   top: 41vw;

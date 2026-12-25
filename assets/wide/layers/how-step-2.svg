@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="801" viewBox="0 0 1440 801" fill="none">
+<image href="assets/wide/png/how-step-2.png" x="0" y="0" width="1440" height="801" preserveAspectRatio="none" /><style>
+@media (prefers-reduced-motion:no-preference) {
+  [id="Group 706"], [id="Group 857"], [id="Group 883"] {
+    transform-box: fill-box; transform-origin: center; animation: sway 1.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+</style><g id="Group 891">
+<g id="Group 893">
+<text x="630.0000" y="272.0000" fill="#0F584C" textLength="705.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="40.0000">теперь можно проводить сессии работы,</text><text x="630.0000" y="305.0000" fill="#0F584C" textLength="607.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="40.0000">во время которых твой друг будет</text><text x="630.0000" y="338.0000" fill="#0F584C" textLength="500.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="40.0000">напоминать тебе отдохнуть.</text>
+<text x="646.0000" y="218.0000" fill="#EDEDCA" textLength="412.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="40.0000">настройка напоминаний</text>
+</g>
+<text x="1165.0000" y="653.0000" fill="#1D4883" textLength="144.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="48.0000">потяни</text>
+<text x="512.0000" y="278.0000" fill="#0F584C" textLength="100.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="200.0000">2</text>
+<g id="Group 875">
+<g id="Group 841">
+<g id="10">
+<text x="138.9960" y="269.0000" fill="#143562" textLength="32.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="32.0000">10</text>
+</g>
+</g>
+</g>
+<g id="Group 857"><image data-animated="true" href="assets/wide/png/how-step-2-857.png" x="332.99609375" y="547" width="136" height="136" /></g><g id="Group 706"><image data-animated="true" href="assets/wide/png/how-step-2-706.png" x="1199.9805798944099" y="647.005859375" width="135.19538213841497" height="126.58023444338323" /></g><text x="126.0200" y="124.0000" fill="#EDEDCA" textLength="912.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="100.0000">как работает сервис</text>
+</g>
+<defs>
+</defs>
+</svg>

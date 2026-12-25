@@ -383,6 +383,15 @@ async function setupWriting(mobile = false) {
   }).observe(pencil);
 }
 
+const widePetSources = {
+  "gav-active": "assets/wide/layers/gav-active.svg",
+  "gav-muted": "assets/wide/png/gav-muted.png",
+  "bomb-active": "assets/wide/layers/bomb-active.svg",
+  "bomb-muted": "assets/wide/png/bomb-muted.png",
+  "puh-active": "assets/wide/layers/puh-active.svg",
+  "puh-muted": "assets/wide/png/puh-muted.png"
+};
+
 function setupPets() {
   const cards = [...document.querySelectorAll('.pet-card')];
   const description = document.querySelector('#gav-description');
@@ -402,7 +411,7 @@ function setupPets() {
 
   for (const { dataset: { pet: name } } of cards) {
     for (const state of ['active', 'muted', 'description']) {
-      DesignArt.load(`assets/${name}-${state}.svg`).catch(console.error);
+      DesignArt.load(widePetSources[`${name}-${state}`] || `assets/${name}-${state}.svg`).catch(console.error);
     }
   }
 
@@ -453,7 +462,8 @@ function setupPets() {
       card.style.transform = `translate(${vw(x - origin.x)}, ${vw(y - origin.y)})`;
       card.style.width = vw(w);
       card.style.height = vw(h);
-      image.src = `assets/${name}-${slot === 1 ? 'active' : 'muted'}.svg`;
+      const artwork = `${name}-${slot === 1 ? 'active' : 'muted'}`;
+      image.src = widePetSources[artwork];
       if (wrap) {
         card.getBoundingClientRect();
         card.style.transition = '';

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="801" viewBox="0 0 1440 801" fill="none">
+<image href="assets/wide/png/how-step-1.png" x="0" y="0" width="1440" height="801" preserveAspectRatio="none" /><style>
+@media (prefers-reduced-motion:no-preference) {
+  [id="Group 706"], [id="Group 857"], [id="Group 883"] {
+    transform-box: fill-box; transform-origin: center; animation: sway 1.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+</style><g id="Group 895">
+<text x="630.0000" y="277.0000" fill="#0F584C" textLength="592.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="40.0000">сначала ты выбираешь помощника,</text><text x="630.0000" y="310.0000" fill="#0F584C" textLength="577.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="40.0000">подходящего тебе по характеру.</text>
+<text x="636.0000" y="220.0000" fill="#EDEDCA" textLength="292.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="40.0000">выбор персонажа</text>
+<text x="1165.0000" y="653.0000" fill="#1D4883" textLength="144.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="48.0000">потяни</text>
+<text x="512.0000" y="278.0000" fill="#0F584C" textLength="100.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="200.0000">1</text>
+<g id="Group 817">
+<text x="199.6987" y="356.1050" fill="#EDEDCA" textLength="82.8105" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="33.1223">гавыч</text>
+<g id="ÑÑÑÐ¾Ð³Ð¸Ð¹ ÑÐ¸Ð¿, ÐºÐ¾ÑÐ¾ÑÑÐ¹ Ð±ÑÐ´ÐµÑ ÑÑÐ³Ð°ÑÑÑÑ, ÐµÑÐ»Ð¸ ÑÑ Ð½Ðµ Ð´ÐµÐ»Ð°ÐµÑÑ Ð¿ÐµÑÐµÑÑÐ²Ñ">
+<text x="156.0590" y="563.0000" fill="#483785" textLength="169.8750" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="18.0000">строгий тип, который</text><text x="152.6840" y="578.0000" fill="#483785" textLength="171.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="18.0000">будет ругаться, если</text><text x="146.4960" y="593.0000" fill="#483785" textLength="189.0000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="18.0000">ты не делаешь перерывы</text>
+</g>
+<text x="162.2460" y="282.0000" fill="#EDEDCA" textLength="157.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="20.0000">выбери помощника</text>
+<text x="210.2530" y="625.0000" fill="#EDEDCA" textLength="61.4829" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="17.5657">выбрать</text>
+</g>
+<g id="Group 857"><image data-animated="true" href="assets/wide/png/how-step-1-857.png" x="332.99609375" y="467" width="136" height="136" /></g><g id="Group 706"><image data-animated="true" href="assets/wide/png/how-step-1-706.png" x="1199.9807008607868" y="647.005859375" width="135.19526117203804" height="126.58008697499099" /></g><text x="126.0200" y="124.0000" fill="#EDEDCA" textLength="912.5000" lengthAdjust="spacingAndGlyphs" font-family="CUPE, monospace" font-weight="500" font-size="100.0000">как работает сервис</text>
+</g>
+<defs>
+</defs>
+</svg>
