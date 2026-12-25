@@ -708,7 +708,6 @@ function setupMobileLanding() {
   let swipe;
   let scrollFrame = 0;
   let faqTravel = 0;
-  let benefitsPositioned = false;
 
   function selectPet(direction) {
     const current = pets[pet];
@@ -751,16 +750,12 @@ function setupMobileLanding() {
   petDeck.addEventListener('pointercancel', () => { swipe = undefined; });
 
   function syncBenefits() {
-    const extent = benefits.scrollWidth - benefits.clientWidth;
-    const progress = extent ? benefits.scrollLeft / extent : 0;
-    benefitsRange.value = progress * 1000;
-    benefits.parentElement.style.setProperty('--progress', progress);
+    if (benefits.clientWidth) benefitsRange.value = Math.round(benefits.scrollLeft / benefits.clientWidth);
   }
 
   benefits.addEventListener('scroll', syncBenefits, { passive: true });
   benefitsRange.addEventListener('input', () => {
-    benefits.scrollLeft = (benefits.scrollWidth - benefits.clientWidth) * benefitsRange.valueAsNumber / 1000;
-    syncBenefits();
+    benefits.scrollLeft = benefits.clientWidth * benefitsRange.valueAsNumber;
   });
 
   function faqScrollStart() {
@@ -795,10 +790,6 @@ function setupMobileLanding() {
     if (!mobileViewport.matches) return;
     faqTravel = (questions.scrollHeight - questions.clientHeight) * 1.75;
     faq.style.setProperty('--faq-travel', `${faqTravel}px`);
-    if (!benefitsPositioned) {
-      benefits.scrollLeft = 173 * page.clientWidth / 360;
-      benefitsPositioned = true;
-    }
     syncBenefits();
     scheduleScroll();
   }
