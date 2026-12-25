@@ -387,7 +387,7 @@ const widePetSources = {
   "gav-active": "assets/wide/layers/gav-active.svg",
   "gav-muted": "assets/wide/png/gav-muted.png",
   "bomb-active": "assets/wide/layers/bomb-active-figma.svg",
-  "bomb-muted": "assets/wide/png/bomb-muted-figma.png",
+  "bomb-muted": "assets/wide/png/bomb-muted-flat.png",
   "puh-active": "assets/wide/layers/puh-active.svg",
   "puh-muted": "assets/wide/png/puh-muted.png"
 };

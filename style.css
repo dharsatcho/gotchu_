@@ -12,12 +12,13 @@ button, input { font: inherit; }
 [hidden] { display: none !important; }
 
 #landing {
+  --how-extra: max(0px, calc(100svh - 55.625vw));
   --faq-panel-height: 58.958333vw;
   --faq-travel: 212vw;
   position: relative;
   width: 100vw;
   --social-drop: 5vw;
-  height: calc(500vw + var(--faq-travel) + var(--social-drop));
+  height: calc(500vw + var(--faq-travel) + var(--social-drop) + var(--how-extra));
   overflow: clip;
   isolation: isolate;
 }
@@ -41,8 +42,8 @@ design-art { display: block; }
 img.layer[src] { pointer-events: none; }
 
 .background-band { overflow: hidden; }
-#background_animation-middle { height: calc(333.402778vw - var(--y)); }
-#background_animation-bottom { bottom: 0; height: auto; }
+#background_animation-middle { height: calc(333.402778vw + var(--how-extra) - var(--y)); }
+#background_animation-bottom { top: calc(var(--y) + var(--how-extra)); bottom: 0; height: auto; }
 .background-band > div {
   position: absolute;
   inset: 0;
@@ -108,13 +109,13 @@ img.layer[src] { pointer-events: none; }
 .scroll-window::-webkit-scrollbar { display: none; }
 #benefits-scroll { overflow: auto hidden; }
 .benefits-track { position: relative; width: 161vw; height: 100%; }
-#faq { height: calc(var(--faq-panel-height) + var(--faq-travel)); }
+#faq { top: calc(var(--top) + var(--how-extra)); height: calc(var(--faq-panel-height) + var(--faq-travel)); }
 .faq-stage {
   position: sticky;
   top: max(calc(100dvh - var(--faq-panel-height)), min(0px, calc(100dvh - 51.5vw)));
   height: var(--faq-panel-height);
 }
-#application, #social { top: calc(var(--top) + var(--faq-travel)); }
+#application, #social { top: calc(var(--top) + var(--faq-travel) + var(--how-extra)); }
 #social { translate: 0 var(--social-drop); }
 #social-panel, #social > a { top: calc(var(--y) + 1.25vw); }
 #footer-background { top: calc(var(--y) - 1px); height: calc(var(--h) + 1px); }
@@ -161,7 +162,23 @@ img.layer[src] { pointer-events: none; }
 #early-access { overflow: clip; }
 #crossout-line { clip-path: inset(0 0 0 100%); }
 
-#how { overflow: clip; }
+#how {
+  height: calc(var(--height) + var(--how-extra));
+  overflow: clip;
+  background: var(--cream);
+}
+#how .how-pages {
+  bottom: auto;
+  height: var(--height);
+  clip-path: inset(0 0 .555556vw 0);
+}
+#how::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: .555556vw;
+  background: var(--purple);
+}
 .how-pages { position: absolute; inset: 0; }
 .how-pages design-art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .how-pages .how-current {
