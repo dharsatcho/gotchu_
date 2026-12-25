@@ -20,7 +20,7 @@
   <title>Gotchu</title>
   <link rel="stylesheet" href="assets/fonts/cupe.css">
   <link rel="stylesheet" href="style.css?v=form-type-size">
-  <link rel="stylesheet" href="assets/mobile/layout.css?v=mobile-detail-fixes">
+  <link rel="stylesheet" href="assets/mobile/layout.css?v=mobile-spacing">
   <script src="app.js?v=mobile-detail-fixes" defer></script>
 </head>
 <body>
@@ -132,7 +132,7 @@
 <design-art src="assets/mobile/hero-chu.svg" class="m-layer" style="--x:9.6;--y:137;--w:337.8;--h:105" role="img" aria-label="Chu" id="mobile-hero-chu"></design-art>
 <canvas id="mobile-logo-game" class="m-layer" style="--x:0;--y:0;--w:360;--h:244" width="360" height="244" hidden></canvas>
 <design-art src="assets/mobile/new.svg" class="m-layer" style="--x:74.756;--y:241.146;--w:207.875;--h:23.854" role="img" aria-label="новинка!" id="mobile-new"></design-art>
-<design-art src="assets/mobile/hero-caption.svg" class="m-layer" style="--x:24.002;--y:300;--w:312.005;--h:46.515" role="img" aria-label="Планируй своё время вместе с Gotchu"></design-art>
+<design-art src="assets/mobile/hero-caption.svg" class="m-layer" style="--x:24.002;--y:277;--w:312.005;--h:46.515" role="img" aria-label="Планируй своё время вместе с Gotchu"></design-art>
 <design-art src="assets/mobile/platform.svg" class="m-layer" style="--x:134;--y:469.75;--w:91.438;--h:14.25" aria-hidden="true" id="mobile-platform"></design-art>
 <design-art src="assets/mobile/ball.svg" class="m-layer" style="--x:165.469;--y:446;--w:23.75;--h:23.75" aria-hidden="true" id="mobile-ball"></design-art>
 <design-art src="assets/mobile/hero-edge.svg" class="m-layer" style="--x:0;--y:522.981;--w:360;--h:176.911" aria-hidden="true"></design-art>
@@ -144,7 +144,17 @@
 <design-art src="assets/mobile/about-rule.svg" class="m-layer" style="--x:24;--y:259;--w:4;--h:169" aria-hidden="true"></design-art>
 <design-art src="assets/mobile/about-copy.svg" class="m-layer" style="--x:34.746;--y:259.5;--w:297;--h:92" role="img" aria-label="gotchu — приложение-планировщик для молодых людей, которые откладывают дела из-за перегруза, усталости"></design-art>
 <design-art src="assets/mobile/about-copy-end.svg" class="m-layer" style="--x:34;--y:374.5;--w:237;--h:50.5" role="img" aria-label="или сильного страха сделать недостаточно хорошо."></design-art>
-<div class="m-writing m-layer" style="--x:77;--y:362;--w:283;--h:232" aria-hidden="true"><div class="m-writing-line"><img src="assets/mobile/writing-line.svg" alt=""><img src="assets/mobile/writing-line.svg" alt=""><img src="assets/mobile/writing-line.svg" alt=""><img src="assets/mobile/writing-line.svg" alt=""></div><img class="m-writing-pencil" src="assets/mobile/writing-pencil.svg" alt=""></div>
+<div class="m-writing m-layer" style="--x:32;--y:362;--w:328;--h:232" aria-hidden="true">
+  <div class="m-writing-reveal">
+    <div class="m-writing-line">
+      <img src="assets/mobile/writing-line.svg" alt="">
+      <img src="assets/mobile/writing-line.svg" alt="">
+      <img src="assets/mobile/writing-line.svg" alt="">
+      <img src="assets/mobile/writing-line.svg" alt="">
+    </div>
+  </div>
+  <img class="m-writing-pencil" src="assets/pencil-crossout.svg" alt="" draggable="false">
+</div>
 </section>
 <section class="m-section" id="mobile-pets" style="--height:605" aria-label="Выбор помощников" >
 <design-art src="assets/mobile/pets-heading.svg" class="m-layer" style="--x:58.5;--y:56;--w:240;--h:60" role="img" aria-label="выбор помощников"></design-art>
@@ -202,7 +212,7 @@
   </div>
 </div>
 <img class="m-layer" id="mobile-how-arrow" style="--x:219;--y:592;--w:83;--h:78" src="assets/mobile/how-arrow.svg" alt="" draggable="false">
-<img class="m-layer" id="mobile-how-corner" style="--x:296.04;--y:592.289;--w:63.96;--h:85.52" src="assets/mobile/how-corner.svg" alt="" draggable="false">
+<img class="m-layer" id="mobile-how-corner" style="--x:318.4;--y:622.19;--w:41.6;--h:55.62" src="assets/mobile/how-corner.svg" alt="" draggable="false">
 <button class="hit m-layer" style="--x:204;--y:583;--w:156;--h:102" type="button" id="mobile-turn-page" aria-label="Перелистнуть следующий шаг"></button>
 </section>
 <section class="m-section" id="mobile-faq" style="--height:687" aria-label="Ответы на вопросы" >
@@ -222,16 +232,16 @@
 <button class="hit m-layer" style="--x:87;--y:300;--w:186;--h:34" type="submit" aria-label="Отправить заявку"><design-art src="assets/application-submit.svg"></design-art></button>
 <p class="m-form-status" role="status" aria-live="polite"></p></form>
 </section>
-<section class="m-section" id="mobile-social" style="--height:611" aria-label="Соцсети" >
-<design-art src="assets/mobile/social.svg" class="m-layer" aria-hidden="true" style="--x:24;--y:100;--w:312;--h:92"></design-art>
-<a class="hit m-layer" style="--x:24;--y:100;--w:92;--h:92" href="https://t.me/gotchu_planning" aria-label="Telegram"></a>
-<a class="hit m-layer" style="--x:134;--y:100;--w:92;--h:92" href="https://dzen.ru/gotchu" aria-label="Дзен"></a>
-<a class="hit m-layer" style="--x:244;--y:100;--w:92;--h:92" href="https://www.threads.com/@gotchu_planning?igshid=NTc4MTIwNjQ2YQ==" aria-label="Threads"></a>
+<section class="m-section" id="mobile-social" style="--height:736" aria-label="Соцсети" >
+<design-art src="assets/mobile/social.svg" class="m-layer" aria-hidden="true" style="--x:24;--y:225;--w:312;--h:92"></design-art>
+<a class="hit m-layer" style="--x:24;--y:225;--w:92;--h:92" href="https://t.me/gotchu_planning" aria-label="Telegram"></a>
+<a class="hit m-layer" style="--x:134;--y:225;--w:92;--h:92" href="https://dzen.ru/gotchu" aria-label="Дзен"></a>
+<a class="hit m-layer" style="--x:244;--y:225;--w:92;--h:92" href="https://www.threads.com/@gotchu_planning?igshid=NTc4MTIwNjQ2YQ==" aria-label="Threads"></a>
 <div class="m-footer-cream"></div>
-<design-art src="assets/mobile/footer-edge.svg" class="m-layer" style="--x:0;--y:198.999;--w:360;--h:105.906" aria-hidden="true"></design-art>
-<design-art src="assets/mobile/footer-got.svg" class="m-layer" style="--x:23.013;--y:351.417;--w:305.89;--h:98.583" role="img" aria-label="Got"></design-art>
-<design-art src="assets/mobile/footer-chu.svg" class="m-layer" style="--x:17.38;--y:461.002;--w:317.157;--h:98.583" role="img" aria-label="Chu"></design-art>
-<design-art src="assets/mobile/cursor.svg" class="m-layer" style="--x:238;--y:390;--w:82.5;--h:82.499" aria-hidden="true" id="mobile-cursor"></design-art>
+<design-art src="assets/mobile/footer-edge.svg" class="m-layer" style="--x:0;--y:323.999;--w:360;--h:105.906" aria-hidden="true"></design-art>
+<design-art src="assets/mobile/footer-got.svg" class="m-layer" style="--x:23.013;--y:476.417;--w:305.89;--h:98.583" role="img" aria-label="Got"></design-art>
+<design-art src="assets/mobile/footer-chu.svg" class="m-layer" style="--x:17.38;--y:586.002;--w:317.157;--h:98.583" role="img" aria-label="Chu"></design-art>
+<design-art src="assets/mobile/cursor.svg" class="m-layer" style="--x:238;--y:515;--w:82.5;--h:82.499" aria-hidden="true" id="mobile-cursor"></design-art>
 </section>
 </main>
 </body>

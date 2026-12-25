@@ -63,55 +63,51 @@
     height: calc(10.2 * var(--m));
     background: var(--cream);
   }
-  .m-writing { overflow: visible; pointer-events: none; }
-  .m-writing::after {
-    content: "";
-    position: absolute;
-    top: calc(185 * var(--m));
-    left: calc(123 * var(--m));
-    width: calc(270 * var(--m));
-    height: calc(47 * var(--m));
-    background: var(--cream);
-    animation: m-writing-mask 4.8s ease-in-out infinite alternate;
-  }
   #mobile-about { overflow: clip; }
-  .m-writing-line {
+  .m-writing { pointer-events: none; }
+  .m-writing-reveal {
     position: absolute;
-    display: flex;
     top: calc(185 * var(--m));
+    inset-inline: 0;
     height: calc(46.224 * var(--m));
+    clip-path: inset(0 0 0 calc(18 * var(--m)));
+    animation: m-writing-reveal 5s ease-in-out infinite;
+  }
+  .m-writing-line {
+    display: flex;
+    height: 100%;
     width: max-content;
     animation: m-writing-scroll 2.8s linear infinite;
   }
   .m-writing-line img { flex: 0 0 calc(123.28 * var(--m)); width: calc(123.28 * var(--m)); }
   .m-writing-pencil {
     position: absolute;
-    z-index: 1;
-    left: calc(123.27 * var(--m));
-    width: calc(215.73 * var(--m));
-    animation: m-pencil-write 4.8s ease-in-out infinite alternate;
+    top: calc(96 * var(--m));
+    left: calc(18 * var(--m));
+    width: calc(114 * var(--m));
+    height: calc(114 * var(--m));
+    animation: m-pencil-write 5s ease-in-out infinite;
   }
 
   @keyframes m-writing-scroll {
-    from { transform: translateX(calc(-123.28 * var(--m))); }
-    to { transform: translateX(0); }
+    to { transform: translateX(calc(-123.28 * var(--m))); }
   }
-  @keyframes m-writing-mask {
-    0% { transform: translateX(calc(-33 * var(--m))); }
-    48% { transform: translateX(calc(15 * var(--m))); }
-    100% { transform: translateX(calc(56 * var(--m))); }
+  @keyframes m-writing-reveal {
+    0% { clip-path: inset(0 0 0 calc(210 * var(--m))); }
+    85%, 100% { clip-path: inset(0 0 0 calc(18 * var(--m))); }
   }
   @keyframes m-pencil-write {
-    0% { transform: translate(calc(-33 * var(--m)), 0); }
-    48% { transform: translate(calc(15 * var(--m)), calc(-8 * var(--m))); }
-    100% { transform: translate(calc(56 * var(--m)), 0); }
+    0% { transform: translateX(calc(192 * var(--m))); opacity: 0; }
+    10% { opacity: 1; }
+    85% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateY(calc(-12 * var(--m))); opacity: 0; }
   }
   .m-pet-deck {
     position: absolute;
     top: calc(150 * var(--m));
     left: 0;
     width: 100%;
-    height: calc(332 * var(--m));
+    height: calc(402 * var(--m));
     overflow: hidden;
     touch-action: pan-y;
   }
@@ -137,7 +133,7 @@
     margin: 0;
     color: var(--purple);
     text-align: center;
-    font: 500 calc(19 * var(--m))/1.28 CUPE, monospace;
+    font: 500 calc(24 * var(--m))/1.5 CUPE, monospace;
     text-transform: uppercase;
     text-wrap: balance;
   }
@@ -187,16 +183,16 @@
   }
   .m-benefit-range::-webkit-slider-thumb {
     appearance: none;
-    width: calc(185 * var(--m));
-    height: calc(16 * var(--m));
+    width: calc(204 * var(--m));
+    height: calc(21 * var(--m));
     background: #d23fe0;
     border: 0;
     border-radius: 0;
     box-shadow: inset calc(5 * var(--m)) 0 #783b9e;
   }
   .m-benefit-range::-moz-range-thumb {
-    width: calc(185 * var(--m));
-    height: calc(16 * var(--m));
+    width: calc(204 * var(--m));
+    height: calc(21 * var(--m));
     background: #d23fe0;
     border: 0;
     border-radius: 0;
@@ -315,7 +311,7 @@
     text-align: center;
     font: 500 max(16px, calc(17 * var(--m)))/1.35 CUPE, monospace;
   }
-  .m-footer-cream { position: absolute; inset: calc(304 * var(--m)) 0 0; }
+  .m-footer-cream { position: absolute; inset: calc(429 * var(--m)) 0 0; }
   #mobile-cursor { animation: m-cursor-walk 11s ease-in-out infinite alternate; }
   @keyframes m-cursor-walk {
     0% { transform: translate(0, 0); }
@@ -324,7 +320,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .m-background > div, #mobile-new, .m-writing-line, .m-writing-pencil, .m-writing::after, #mobile-cursor, #mobile-how-arrow, .m-how-pointer { animation: none; }
+    .m-background > div, #mobile-new, .m-writing-line, .m-writing-pencil, .m-writing-reveal, #mobile-cursor, #mobile-how-arrow, .m-how-pointer { animation: none; }
     .m-pet, .m-answer { transition-duration: 0s; }
   }
 }
