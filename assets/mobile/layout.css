@@ -64,26 +64,33 @@
     background: var(--cream);
   }
   #mobile-about { overflow: clip; }
-  .m-writing { pointer-events: none; }
+  .m-writing {
+    --writing-unit: calc(.45 * var(--m));
+    transform: scaleX(-1);
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .m-writing-line, .m-writing-mask, .m-writing-pencil { position: absolute; }
   .m-writing-line {
-    position: absolute;
-    top: calc(185 * var(--m));
-    display: flex;
-    height: calc(46.224 * var(--m));
-    width: max-content;
-    animation: m-writing-scroll 2.8s linear infinite;
+    top: calc(346.035 * var(--writing-unit));
+    left: calc(8 * var(--writing-unit));
+    width: calc(616 * var(--writing-unit));
+    height: calc(64 * var(--writing-unit));
+    background: url(../writings.svg) repeat-x var(--ink-offset, 0px) 0 / calc(616 * var(--writing-unit)) 100%;
+    clip-path: inset(0 0 0 var(--ink-mask, calc(455 * var(--writing-unit))));
   }
-  .m-writing-line img { flex: 0 0 calc(123.28 * var(--m)); width: calc(123.28 * var(--m)); }
+  .m-writing-mask {
+    top: calc(194.036 * var(--writing-unit));
+    left: calc(2 * var(--writing-unit));
+    width: calc(461 * var(--writing-unit));
+    height: calc(247 * var(--writing-unit));
+    background: var(--cream);
+  }
   .m-writing-pencil {
-    position: absolute;
-    top: calc(96 * var(--m));
-    left: calc(168 * var(--m));
-    width: calc(114 * var(--m));
-    height: calc(114 * var(--m));
-  }
-
-  @keyframes m-writing-scroll {
-    to { transform: translateX(calc(-123.28 * var(--m))); }
+    top: 0;
+    left: calc(163.966 * var(--writing-unit));
+    width: calc(370.068 * var(--writing-unit));
+    height: calc(370.068 * var(--writing-unit));
   }
   .m-pet-deck {
     position: absolute;
@@ -303,7 +310,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .m-background > div, #mobile-new, .m-writing-line, #mobile-cursor, #mobile-how-arrow, .m-how-pointer { animation: none; }
+    .m-background > div, #mobile-new, #mobile-cursor, #mobile-how-arrow, .m-how-pointer { animation: none; }
     .m-pet, .m-answer { transition-duration: 0s; }
   }
 }

@@ -321,11 +321,12 @@ function setupScrollEffects() {
   update();
 }
 
-async function setupWriting() {
+async function setupWriting(mobile = false) {
   if (reducedMotion.matches) return;
-  const line = document.querySelector('#writings');
-  const mask = document.querySelector('#writings-mask');
-  const pencil = document.querySelector('#pencil-about');
+  const line = document.querySelector(mobile ? '.m-writing-line' : '#writings');
+  const mask = document.querySelector(mobile ? '.m-writing-mask' : '#writings-mask');
+  const pencil = document.querySelector(mobile ? '.m-writing-pencil' : '#pencil-about');
+  const unit = mobile ? value => `calc(${value} * var(--writing-unit))` : vw;
   const response = await fetch('assets/writings.svg');
   const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
   const rects = [...svg.querySelectorAll('rect')].map(rect => ({
@@ -358,11 +359,11 @@ async function setupWriting() {
     const fraction = waveIndex - a;
     const strokeY = wave[a] * (1 - fraction) + wave[(a + 1) % wave.length] * fraction;
     const extension = Math.min(1440 - tileWidth, elapsed * .26);
-    line.style.width = vw(616 + extension);
-    line.style.setProperty('--ink-offset', vw(movement % tileWidth));
-    line.style.setProperty('--ink-mask', vw(tip - 8));
-    mask.style.width = vw(tip - 2);
-    pencil.style.transform = `translate(${vw(tip - initialTipX)}, ${vw(strokeY - 15)})`;
+    line.style.width = unit(616 + extension);
+    line.style.setProperty('--ink-offset', unit(movement % tileWidth));
+    line.style.setProperty('--ink-mask', unit(tip - 8));
+    mask.style.width = unit(tip - 2);
+    pencil.style.transform = `translate(${unit(tip - initialTipX)}, ${unit(strokeY - 15)})`;
     requestAnimationFrame(draw);
   }
 
@@ -841,6 +842,7 @@ function setupMobileLanding() {
   });
 
   setupHero(true);
+  setupWriting(true).catch(console.error);
   setupPageTurn(page.querySelector('#mobile-how'), page.querySelector('#mobile-turn-page'));
   setupApplication(page.querySelector('#mobile-application-form'));
   resize();
