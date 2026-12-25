@@ -56,12 +56,14 @@ class DesignArt extends HTMLElement {
 
 customElements.define('design-art', DesignArt);
 
-function setupHero() {
-  const hero = document.querySelector('#home');
-  const ball = document.querySelector('#ball_game');
-  const platform = document.querySelector('#platform_game');
-  const logo = document.querySelector('#hero-logo');
-  const canvas = document.querySelector('#logo-game-canvas');
+function setupHero(mobile = false) {
+  const hero = document.querySelector(mobile ? '#mobile-home' : '#home');
+  const ball = hero.querySelector(mobile ? '#mobile-ball' : '#ball_game');
+  const platform = hero.querySelector(mobile ? '#mobile-platform' : '#platform_game');
+  const logos = [...hero.querySelectorAll(mobile ? '#mobile-hero-got, #mobile-hero-chu' : '#hero-logo')];
+  const canvas = hero.querySelector('canvas');
+  const width = mobile ? 360 : 1440;
+  const unit = value => `${100 * value / width}vw`;
   const context = canvas.getContext('2d');
   const trail = Array.from({ length: 7 }, () => {
     const dot = ball.cloneNode();
@@ -72,19 +74,24 @@ function setupHero() {
     return dot;
   });
 
-  const logoOrigin = { x: 21, y: 31.25 };
-  const cellSize = 31.25;
-  const radius = 20;
-  const platformY = 544;
-  const platformWidth = 196;
-  const speed = 550;
+  const logoOrigin = mobile ? { x: 0, y: 0 } : { x: 21, y: 31.25 };
+  const cellSize = mobile ? 15 : 31.25;
+  const radius = mobile ? 11.875 : 20;
+  const platformY = mobile ? 469.75 : 544;
+  const platformWidth = mobile ? 91.4375 : 196;
+  const speed = mobile ? 335 : 550;
+  const startingLeft = mobile ? 134 : 622;
+  const startingX = mobile ? 177.34375 : 716;
+  const startingY = platformY - radius;
+  const ballOffset = startingX - startingLeft;
+  const floor = mobile ? 680 : 707;
   let cells = [];
   let ready = false;
   let started = false;
   let active = false;
-  let left = 622;
-  let x = 716;
-  let y = 524;
+  let left = startingLeft;
+  let x = startingX;
+  let y = startingY;
   let velocityX = 0;
   let velocityY = 0;
   let previousTime = 0;
@@ -92,33 +99,62 @@ function setupHero() {
   let initialPointerX;
   let history = [];
 
-  fetch(logo.src).then(response => response.text()).then(svg => {
-    const path = new DOMParser().parseFromString(svg, 'image/svg+xml').querySelector('path');
-    const outline = new Path2D(path.getAttribute('d'));
-    context.fillStyle = path.getAttribute('fill');
-    const letters = [[0,7], [250,7], [491.25,6], [685,7], [935,7], [1170,7]];
-    for (const [origin, columns] of letters) {
-      for (let column = 0; column < columns; column += 1) {
-        for (let row = 0; row < 7; row += 1) {
-          const cellX = origin + column * cellSize;
-          const cellY = row * cellSize;
-          if (context.isPointInPath(outline, cellX + cellSize / 2, cellY + cellSize / 2)) {
-            cells.push({ x: cellX, y: cellY });
+  async function prepareMobileLogo() {
+    await document.fonts.load('500 240px CUPE');
+    context.fillStyle = '#EDEDCA';
+    context.font = '500 240px CUPE';
+    const rows = [
+      { x: 15.6, y: 125.422, letters: [['G', 0], ['O', 120], ['T', 220.8]] },
+      { x: 9.6, y: 242.422, letters: [['C', 0], ['H', 120], ['U', 232.8]] },
+    ];
+    for (const row of rows) {
+      for (const [letter, offset] of row.letters) {
+        const letterX = row.x + offset;
+        context.fillText(letter, letterX, row.y);
+        const firstY = row.y - 105.422;
+        for (let column = 0; column < 7; column += 1) {
+          for (let line = 0; line < 7; line += 1) {
+            const cellX = letterX + column * cellSize;
+            const cellY = firstY + line * cellSize;
+            const pixel = context.getImageData(cellX + cellSize / 2, cellY + cellSize / 2, 1, 1);
+            if (pixel.data[3] > 127) cells.push({ x: cellX, y: cellY });
           }
         }
       }
     }
-    context.fill(outline);
     ready = true;
-  }).catch(console.error);
+  }
+
+  if (mobile) prepareMobileLogo().catch(console.error);
+  else {
+    fetch(logos[0].src).then(response => response.text()).then(svg => {
+      const path = new DOMParser().parseFromString(svg, 'image/svg+xml').querySelector('path');
+      const outline = new Path2D(path.getAttribute('d'));
+      context.fillStyle = path.getAttribute('fill');
+      const letters = [[0,7], [250,7], [491.25,6], [685,7], [935,7], [1170,7]];
+      for (const [origin, columns] of letters) {
+        for (let column = 0; column < columns; column += 1) {
+          for (let row = 0; row < 7; row += 1) {
+            const cellX = origin + column * cellSize;
+            const cellY = row * cellSize;
+            if (context.isPointInPath(outline, cellX + cellSize / 2, cellY + cellSize / 2)) {
+              cells.push({ x: cellX, y: cellY });
+            }
+          }
+        }
+      }
+      context.fill(outline);
+      ready = true;
+    }).catch(console.error);
+  }
 
   function render() {
-    platform.style.transform = `translateX(${vw(left - 622)})`;
-    ball.style.transform = `translate(${vw(x - 716)}, ${vw(y - 524)})`;
+    platform.style.transform = `translateX(${unit(left - startingLeft)})`;
+    ball.style.transform = `translate(${unit(x - startingX)}, ${unit(y - startingY)})`;
     trail.forEach((dot, index) => {
       const point = history[index * 2 + 1];
       dot.style.opacity = point ? String(.34 * (1 - index / trail.length)) : '0';
-      if (point) dot.style.transform = `translate(${vw(point.x - 716)}, ${vw(point.y - 524)})`;
+      if (point) dot.style.transform = `translate(${unit(point.x - startingX)}, ${unit(point.y - startingY)})`;
     });
   }
 
@@ -127,7 +163,7 @@ function setupHero() {
     if (!started) {
       started = true;
       hero.classList.add('game-started');
-      logo.style.visibility = 'hidden';
+      logos.forEach(logo => { logo.style.visibility = 'hidden'; });
       canvas.hidden = false;
     }
     active = true;
@@ -147,8 +183,8 @@ function setupHero() {
     x += velocityX * elapsed;
     y += velocityY * elapsed;
 
-    if (x < radius || x > 1440 - radius) {
-      x = clamp(x, radius, 1440 - radius);
+    if (x < radius || x > width - radius) {
+      x = clamp(x, radius, width - radius);
       velocityX *= -1;
     }
     if (y < radius && velocityY < 0) {
@@ -188,12 +224,12 @@ function setupHero() {
       }
     }
 
-    if (y - radius > 707) {
+    if (y - radius > floor) {
       active = false;
       restartTime = time + 350;
-      left = 622;
-      x = 716;
-      y = 524;
+      left = startingLeft;
+      x = startingX;
+      y = startingY;
       history = [];
     }
     render();
@@ -203,30 +239,42 @@ function setupHero() {
   function move(event) {
     if (event.target.closest('a, button') || !ready || performance.now() < restartTime) return;
     const bounds = hero.getBoundingClientRect();
-    const pointerX = (event.clientX - bounds.left) * 1440 / bounds.width;
+    const pointerX = (event.clientX - bounds.left) * width / bounds.width;
     if (!active && event.type === 'pointermove' && initialPointerX === undefined) {
       initialPointerX = pointerX;
       return;
     }
     if (!active && event.type === 'pointermove' && Math.abs(pointerX - initialPointerX) < 3) return;
-    left = clamp(pointerX - platformWidth / 2, 0, 1440 - platformWidth);
+    left = clamp(pointerX - platformWidth / 2, 0, width - platformWidth);
     if (!active) {
-      x = left + 94;
+      x = left + ballOffset;
       launch();
     }
     render();
   }
 
-  hero.addEventListener('pointermove', move);
-  hero.addEventListener('pointerdown', move);
+  if (mobile) {
+    hero.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse' || event.buttons) move(event);
+    });
+    hero.addEventListener('pointerup', event => {
+      if (!active && event.pointerType !== 'mouse') move(event);
+    });
+    hero.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse') move(event);
+    });
+  } else {
+    hero.addEventListener('pointermove', move);
+    hero.addEventListener('pointerdown', move);
+  }
   hero.tabIndex = 0;
   hero.addEventListener('keydown', event => {
     if (event.target !== hero) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      left = clamp(left + (event.key === 'ArrowLeft' ? -40 : 40), 0, 1440 - platformWidth);
+      left = clamp(left + (event.key === 'ArrowLeft' ? -1 : 1) * width / 36, 0, width - platformWidth);
       if (!active) {
-        x = left + 94;
+        x = left + ballOffset;
         launch();
       }
       render();
@@ -502,9 +550,7 @@ function setupSliders() {
   syncFaq();
 }
 
-function setupPageTurn() {
-  const scene = document.querySelector('#how');
-  const handle = document.querySelector('#turn-page');
+function setupPageTurn(scene = document.querySelector('#how'), handle = document.querySelector('#turn-page')) {
   const pages = [...scene.querySelectorAll('.how-pages design-art')];
   let page = 0;
   let pointer = null;
@@ -595,8 +641,7 @@ function setupPageTurn() {
   });
 }
 
-function setupApplication() {
-  const form = document.querySelector('#application-form');
+function setupApplication(form = document.querySelector('#application-form')) {
   const button = form.querySelector('button[type=submit]');
   const status = form.querySelector('[role=status]');
 
@@ -643,3 +688,170 @@ setupPets();
 setupSliders();
 setupPageTurn();
 setupApplication();
+
+function setupMobileLanding() {
+  const page = document.querySelector('#mobile-landing');
+  const mobileViewport = matchMedia('(max-width: 640px)');
+  const faq = page.querySelector('#mobile-faq');
+  const stage = faq.querySelector('.m-faq-stage');
+  const questions = faq.querySelector('.m-faq-scroll');
+  const faqRange = faq.querySelector('.m-faq-range');
+  const benefits = page.querySelector('.m-benefit-scroll');
+  const benefitsRange = page.querySelector('.m-benefit-range');
+  const signupScene = page.querySelector('#mobile-early-access');
+  const pets = [...page.querySelectorAll('.m-pet')];
+  const petDeck = page.querySelector('.m-pet-deck');
+  const sectionLinks = [...page.querySelectorAll('a[href^="#"]')];
+  let pet = 0;
+  let petTimer;
+  let petsVisible = false;
+  let swipe;
+  let scrollFrame = 0;
+  let faqTravel = 0;
+  let benefitsPositioned = false;
+
+  function selectPet(direction) {
+    const current = pets[pet];
+    current.style.setProperty('--pet-direction', -direction);
+    current.classList.remove('is-current');
+    current.setAttribute('aria-hidden', 'true');
+    pet = (pet + direction + pets.length) % pets.length;
+    const next = pets[pet];
+    next.style.setProperty('--pet-direction', direction);
+    next.classList.add('is-current');
+    next.setAttribute('aria-hidden', 'false');
+    schedulePet();
+  }
+
+  function schedulePet() {
+    clearTimeout(petTimer);
+    if (petsVisible && mobileViewport.matches && !reducedMotion.matches) {
+      petTimer = setTimeout(() => selectPet(1), 6500);
+    }
+  }
+
+  new IntersectionObserver(([entry]) => {
+    petsVisible = entry.isIntersecting;
+    schedulePet();
+  }, { threshold: .35 }).observe(petDeck);
+
+  page.querySelectorAll('[data-mobile-pet]').forEach(button => {
+    button.addEventListener('click', () => selectPet(Number(button.dataset.mobilePet)));
+  });
+  petDeck.addEventListener('pointerdown', event => {
+    swipe = event.clientX;
+    petDeck.setPointerCapture(event.pointerId);
+  });
+  petDeck.addEventListener('pointerup', event => {
+    if (swipe === undefined) return;
+    const distance = event.clientX - swipe;
+    swipe = undefined;
+    if (Math.abs(distance) > 24) selectPet(distance < 0 ? 1 : -1);
+  });
+  petDeck.addEventListener('pointercancel', () => { swipe = undefined; });
+
+  function syncBenefits() {
+    const extent = benefits.scrollWidth - benefits.clientWidth;
+    const progress = extent ? benefits.scrollLeft / extent : 0;
+    benefitsRange.value = progress * 1000;
+    benefits.parentElement.style.setProperty('--progress', progress);
+  }
+
+  benefits.addEventListener('scroll', syncBenefits, { passive: true });
+  benefitsRange.addEventListener('input', () => {
+    benefits.scrollLeft = (benefits.scrollWidth - benefits.clientWidth) * benefitsRange.valueAsNumber / 1000;
+    syncBenefits();
+  });
+
+  function faqScrollStart() {
+    return scrollY + faq.getBoundingClientRect().top - parseFloat(getComputedStyle(stage).top);
+  }
+
+  function syncScroll() {
+    scrollFrame = 0;
+    if (!mobileViewport.matches) return;
+    const progress = faqTravel ? clamp((scrollY - faqScrollStart()) / faqTravel, 0, 1) : 0;
+    questions.scrollTop = progress * (questions.scrollHeight - questions.clientHeight);
+    faqRange.value = progress * 1000;
+    faqRange.parentElement.style.setProperty('--progress', progress);
+    const cta = signupScene.getBoundingClientRect();
+    const writing = reducedMotion.matches ? 1 : clamp((innerHeight * .74 - cta.top) / (cta.height * .69), 0, 1);
+    signupScene.style.setProperty('--pencil-offset', 222 * (1 - writing));
+    signupScene.style.setProperty('--pencil-reveal', `${(1 - writing) * 100}%`);
+    if (!reducedMotion.matches) {
+      page.querySelectorAll('.m-background').forEach(band => {
+        const bounds = band.getBoundingClientRect();
+        const offset = clamp((innerHeight / 2 - bounds.top) * .11, -bounds.height * .14, bounds.height * .14);
+        band.style.setProperty('--mobile-parallax', `${offset}px`);
+      });
+    }
+  }
+
+  function scheduleScroll() {
+    if (mobileViewport.matches && !scrollFrame) scrollFrame = requestAnimationFrame(syncScroll);
+  }
+
+  function resize() {
+    if (!mobileViewport.matches) return;
+    faqTravel = (questions.scrollHeight - questions.clientHeight) * 1.75;
+    faq.style.setProperty('--faq-travel', `${faqTravel}px`);
+    if (!benefitsPositioned) {
+      benefits.scrollLeft = 173 * page.clientWidth / 360;
+      benefitsPositioned = true;
+    }
+    syncBenefits();
+    scheduleScroll();
+  }
+
+  function scrollFaq(progress) {
+    window.scrollTo({ top: faqScrollStart() + faqTravel * clamp(progress, 0, 1), behavior: 'instant' });
+  }
+
+  faqRange.addEventListener('input', () => scrollFaq(faqRange.valueAsNumber / 1000));
+  questions.addEventListener('keydown', event => {
+    const steps = { ArrowUp: -0.07, ArrowDown: 0.07, PageUp: -0.3, PageDown: 0.3 };
+    if (event.key in steps) {
+      event.preventDefault();
+      scrollFaq(faqRange.valueAsNumber / 1000 + steps[event.key]);
+    }
+  });
+  faq.querySelectorAll('.m-question').forEach(card => {
+    const button = card.querySelector('button');
+    const answer = card.querySelector('.m-answer');
+    button.addEventListener('click', () => {
+      const shown = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!shown));
+      answer.setAttribute('aria-hidden', String(shown));
+    });
+  });
+
+  function mobileAnchor() {
+    if (!mobileViewport.matches || !location.hash) return;
+    const target = document.getElementById(`mobile-${location.hash.slice(1)}`);
+    target?.scrollIntoView();
+  }
+
+  sectionLinks.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    mobileAnchor();
+  }));
+  addEventListener('hashchange', mobileAnchor);
+  addEventListener('scroll', scheduleScroll, { passive: true });
+  addEventListener('resize', resize);
+  mobileViewport.addEventListener('change', () => {
+    resize();
+    schedulePet();
+    if (mobileViewport.matches) mobileAnchor();
+    else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  });
+
+  setupHero(true);
+  setupPageTurn(page.querySelector('#mobile-how'), page.querySelector('#mobile-turn-page'));
+  setupApplication(page.querySelector('#mobile-application-form'));
+  resize();
+  mobileAnchor();
+}
+
+setupMobileLanding();

@@ -20,7 +20,8 @@
   <title>Gotchu</title>
   <link rel="stylesheet" href="assets/fonts/cupe.css">
   <link rel="stylesheet" href="style.css?v=form-type-size">
-  <script src="app.js?v=cupe-text-2" defer></script>
+  <link rel="stylesheet" href="assets/mobile/layout.css?v=mobile-figma">
+  <script src="app.js?v=mobile-figma" defer></script>
 </head>
 <body>
 <main id="landing">
@@ -121,6 +122,82 @@
 <a class="layer hit social-link" aria-label="Telegram" href="https://t.me/gotchu_planning" style="--x:28.159722vw;--y:3.611111vw;--w:13.611111vw;--h:13.611111vw"></a>
 <a class="layer hit social-link" aria-label="Дзен" href="https://dzen.ru/gotchu" style="--x:43.159722vw;--y:3.611111vw;--w:13.680556vw;--h:13.611111vw"></a>
 <a class="layer hit social-link" aria-label="Threads" href="https://www.threads.com/@gotchu_planning?igshid=NTc4MTIwNjQ2YQ==" style="--x:58.229167vw;--y:3.611111vw;--w:13.611111vw;--h:13.611111vw"></a>
+</section>
+</main>
+<main id="mobile-landing">
+<div class="m-background m-background-tail" aria-hidden="true"><div></div></div>
+<section class="m-section" id="mobile-home" style="--height:699" aria-label="Gotchu" >
+<div class="m-background m-background-hero" aria-hidden="true"><div></div></div>
+<design-art src="assets/mobile/hero-got.svg" class="m-layer" style="--x:15.6;--y:20;--w:325.8;--h:105" role="img" aria-label="Got" id="mobile-hero-got"></design-art>
+<design-art src="assets/mobile/hero-chu.svg" class="m-layer" style="--x:9.6;--y:137;--w:337.8;--h:105" role="img" aria-label="Chu" id="mobile-hero-chu"></design-art>
+<canvas id="mobile-logo-game" class="m-layer" style="--x:0;--y:0;--w:360;--h:244" width="360" height="244" hidden></canvas>
+<design-art src="assets/mobile/new.svg" class="m-layer" style="--x:74.756;--y:241.146;--w:207.875;--h:23.854" role="img" aria-label="новинка!" id="mobile-new"></design-art>
+<design-art src="assets/mobile/hero-caption.svg" class="m-layer" style="--x:24.002;--y:300;--w:312.005;--h:46.515" role="img" aria-label="Планируй своё время вместе с Gotchu"></design-art>
+<design-art src="assets/mobile/platform.svg" class="m-layer" style="--x:134;--y:469.75;--w:91.438;--h:14.25" aria-hidden="true" id="mobile-platform"></design-art>
+<design-art src="assets/mobile/ball.svg" class="m-layer" style="--x:165.469;--y:446;--w:23.75;--h:23.75" aria-hidden="true" id="mobile-ball"></design-art>
+<design-art src="assets/mobile/hero-edge.svg" class="m-layer" style="--x:0;--y:522.981;--w:360;--h:176.911" aria-hidden="true"></design-art>
+<a class="hit m-layer" style="--x:87;--y:505;--w:186;--h:34" href="#application" aria-label="Оставить заявку"><design-art src="assets/mobile/early-button.svg"></design-art></a>
+</section>
+<section class="m-section" id="mobile-about" style="--height:701" aria-label="О нас" >
+<design-art src="assets/mobile/about-bar.svg" class="m-layer" style="--x:24;--y:164;--w:312;--h:37" aria-hidden="true"></design-art>
+<design-art src="assets/mobile/about-heading.svg" class="m-layer" style="--x:58.895;--y:173;--w:108;--h:21" role="img" aria-label="о нас"></design-art>
+<design-art src="assets/mobile/about-rule.svg" class="m-layer" style="--x:24;--y:259;--w:4;--h:169" aria-hidden="true"></design-art>
+<design-art src="assets/mobile/about-copy.svg" class="m-layer" style="--x:34.746;--y:259.5;--w:297;--h:92" role="img" aria-label="gotchu — приложение-планировщик для молодых людей, которые откладывают дела из-за перегруза, усталости"></design-art>
+<design-art src="assets/mobile/about-copy-end.svg" class="m-layer" style="--x:34;--y:374.5;--w:237;--h:50.5" role="img" aria-label="или сильного страха сделать недостаточно хорошо."></design-art>
+<div class="m-writing m-layer" style="--x:77;--y:362;--w:283;--h:232" aria-hidden="true"><div class="m-writing-line"><img src="assets/mobile/writing-line.svg" alt=""><img src="assets/mobile/writing-line.svg" alt=""><img src="assets/mobile/writing-line.svg" alt=""><img src="assets/mobile/writing-line.svg" alt=""></div><img class="m-writing-pencil" src="assets/mobile/writing-pencil.svg" alt=""></div>
+</section>
+<section class="m-section" id="mobile-pets" style="--height:605" aria-label="Выбор помощников" >
+<design-art src="assets/mobile/pets-heading.svg" class="m-layer" style="--x:58.5;--y:56;--w:240;--h:60" role="img" aria-label="выбор помощников"></design-art>
+<div class="m-pet-deck" aria-live="off"><div class="m-pet is-current" aria-hidden="false"><design-art src="assets/mobile/gav.svg"></design-art><design-art src="assets/mobile/gav-copy.svg"></design-art></div><div class="m-pet" aria-hidden="true"><design-art src="assets/bomb-active.svg"></design-art><design-art src="assets/bomb-description.svg"></design-art></div><div class="m-pet" aria-hidden="true"><design-art src="assets/puh-active.svg"></design-art><design-art src="assets/puh-description.svg"></design-art></div></div>
+<button class="hit m-layer" style="--x:24;--y:261;--w:40;--h:54" type="button" data-mobile-pet="-1" aria-label="Предыдущий помощник"><design-art src="assets/mobile/pet-prev.svg"></design-art></button>
+<button class="hit m-layer" style="--x:296;--y:261;--w:40;--h:54" type="button" data-mobile-pet="1" aria-label="Следующий помощник"><design-art src="assets/mobile/pet-next.svg"></design-art></button>
+</section>
+<section class="m-section" id="mobile-benefits" style="--height:775" aria-label="Наши преимущества" >
+<div class="m-background m-background-middle" aria-hidden="true"><div></div></div>
+<design-art src="assets/mobile/benefits-edge.svg" class="m-layer" style="--x:0;--y:10.053;--w:360;--h:176.91" aria-hidden="true"></design-art>
+<design-art src="assets/mobile/benefits-heading.svg" class="m-layer" style="--x:26;--y:234;--w:288;--h:60" role="img" aria-label="наши преимущества"></design-art>
+<div class="m-window m-layer" style="--x:24;--y:325;--w:312;--h:335"><design-art src="assets/mobile/benefits-window.svg" aria-hidden="true"></design-art>
+<div class="m-benefit-scroll" tabindex="0" aria-label="Преимущества Gotchu"><div class="m-benefit-track"><design-art src="assets/mobile/benefit-742.svg" class="m-layer" style="--x:0;--y:32.46;--w:218.13;--h:89.21"></design-art><design-art src="assets/mobile/benefit-741.svg" class="m-layer" style="--x:103.14;--y:121.89;--w:269.7;--h:105.94"></design-art><design-art src="assets/mobile/benefit-745.svg" class="m-layer" style="--x:252.66;--y:19.4;--w:253.67;--h:82.24"></design-art><design-art src="assets/mobile/benefit-743.svg" class="m-layer" style="--x:417.79;--y:116.02;--w:253.68;--h:82.24"></design-art></div></div>
+<div class="m-benefit-thumb" aria-hidden="true"></div><input class="m-benefit-range" type="range" min="0" max="1000" value="0" aria-label="Прокрутить преимущества"></div>
+</section>
+<section class="m-section" id="mobile-early-access" style="--height:458" aria-label="Ранний доступ" >
+<design-art src="assets/mobile/cta-logo.svg" class="m-layer" style="--x:24.988;--y:116.133;--w:305.525;--h:48.125" role="img" aria-label="Gotchu"></design-art>
+<design-art src="assets/mobile/cta-copy.svg" class="m-layer" style="--x:24.988;--y:186.32;--w:261.25;--h:25" role="img" aria-label="Вычеркивай дела, совмещая их с заботой о себе"></design-art>
+<design-art src="assets/mobile/cta-line.svg" class="m-layer" style="--x:24;--y:189;--w:312;--h:5" aria-hidden="true" id="mobile-cta-line"></design-art>
+<design-art src="assets/mobile/cta-pencil.svg" class="m-layer" style="--x:23.999;--y:80;--w:113.949;--h:113.948" aria-hidden="true" id="mobile-cta-pencil"></design-art>
+<a class="hit m-layer" style="--x:87;--y:244;--w:186;--h:34" href="#application" aria-label="Оставить заявку"><design-art src="assets/mobile/early-button.svg"></design-art></a>
+</section>
+<section class="m-section" id="mobile-how" style="--height:685" aria-label="Как работает сервис" >
+<div class="how-pages"><design-art src="assets/mobile/how-1.svg" class="how-current"></design-art><design-art src="assets/mobile/how-2.svg" hidden aria-hidden="true"></design-art><design-art src="assets/mobile/how-3.svg" hidden aria-hidden="true"></design-art></div>
+<button class="hit m-layer" style="--x:204;--y:583;--w:156;--h:102" type="button" id="mobile-turn-page" aria-label="Перелистнуть следующий шаг"></button>
+</section>
+<section class="m-section" id="mobile-faq" style="--height:687" aria-label="Ответы на вопросы" >
+<div class="m-faq-stage">
+<design-art src="assets/mobile/faq-heading.svg" class="m-layer" style="--x:25;--y:146;--w:228;--h:57" role="img" aria-label="ответы на вопросы"></design-art>
+<div class="m-window m-layer" style="--x:24;--y:227;--w:312;--h:335"><design-art src="assets/mobile/faq-window.svg" aria-hidden="true"></design-art>
+<div class="m-faq-scroll" tabindex="0" aria-label="Вопросы и ответы"><div class="m-faq-track"><div class="m-question"><design-art src="assets/mobile/question.svg"></design-art><button class="hit" type="button" aria-label="Будут ли напоминания об отдыхе?" aria-expanded="false"></button><div class="m-answer" aria-hidden="true"><design-art src="assets/mobile/yes.svg"></design-art></div></div><div class="m-question"><design-art src="assets/faq-custom.svg"></design-art><button class="hit" type="button" aria-label="Можно ли настроить систему под себя?" aria-expanded="false"></button><div class="m-answer" aria-hidden="true"><design-art src="assets/faq-yes.svg"></design-art></div></div><div class="m-question"><design-art src="assets/faq-stats.svg"></design-art><button class="hit" type="button" aria-label="Можно ли собирать статистику дел?" aria-expanded="false"></button><div class="m-answer" aria-hidden="true"><design-art src="assets/faq-yes.svg"></design-art></div></div><div class="m-question"><design-art src="assets/faq-priority.svg"></design-art><button class="hit" type="button" aria-label="Можно ли расставить приоритеты?" aria-expanded="false"></button><div class="m-answer" aria-hidden="true"><design-art src="assets/faq-yes.svg"></design-art></div></div></div></div>
+<div class="m-faq-thumb" aria-hidden="true"></div><input class="m-faq-range" type="range" min="0" max="1000" value="0" aria-label="Прокрутить вопросы"></div></div>
+</section>
+<section class="m-section" id="mobile-application" style="--height:468" aria-label="Регистрация" >
+<design-art src="assets/mobile/application-heading.svg" class="m-layer" style="--x:24;--y:79.5;--w:250;--h:50" role="img" aria-label="Получить ранний доступ"></design-art>
+<form id="mobile-application-form">
+<input class="m-field m-layer" style="--x:24;--y:158;--w:311.58;--h:28.42" name="firstField" type="text" autocomplete="name" aria-label="Введите имя" placeholder="Введите имя" maxlength="254" required>
+<input class="m-field m-layer" style="--x:24;--y:194.84;--w:311.58;--h:28.42" name="secondField" type="email" autocomplete="email" aria-label="Введите почту" placeholder="Введите почту" maxlength="254" required>
+<label class="m-layer m-consent-check" style="--x:16;--y:238;--w:43;--h:43"><input type="checkbox" name="consent" aria-label="Я даю согласие на обработку персональных данных" required></label>
+<a class="hit m-layer" style="--x:67;--y:245.875;--w:267.75;--h:29" href="privacy.html" aria-label="Политика конфиденциальности"><design-art src="assets/mobile/consent.svg"></design-art></a>
+<button class="hit m-layer" style="--x:87;--y:300;--w:186;--h:34" type="submit" aria-label="Отправить заявку"><design-art src="assets/application-submit.svg"></design-art></button>
+<p class="m-form-status" role="status" aria-live="polite"></p></form>
+</section>
+<section class="m-section" id="mobile-social" style="--height:579" aria-label="Соцсети" >
+<design-art src="assets/mobile/social.svg" class="m-layer" aria-hidden="true" style="--x:24;--y:38;--w:312;--h:92"></design-art>
+<a class="hit m-layer" style="--x:24;--y:38;--w:92;--h:92" href="https://t.me/gotchu_planning" aria-label="Telegram"></a>
+<a class="hit m-layer" style="--x:134;--y:38;--w:92;--h:92" href="https://dzen.ru/gotchu" aria-label="Дзен"></a>
+<a class="hit m-layer" style="--x:244;--y:38;--w:92;--h:92" href="https://www.threads.com/@gotchu_planning?igshid=NTc4MTIwNjQ2YQ==" aria-label="Threads"></a>
+<div class="m-footer-cream"></div>
+<design-art src="assets/mobile/footer-edge.svg" class="m-layer" style="--x:0;--y:166.999;--w:360;--h:105.906" aria-hidden="true"></design-art>
+<design-art src="assets/mobile/footer-got.svg" class="m-layer" style="--x:23.013;--y:319.417;--w:305.89;--h:98.583" role="img" aria-label="Got"></design-art>
+<design-art src="assets/mobile/footer-chu.svg" class="m-layer" style="--x:17.38;--y:429.002;--w:317.157;--h:98.583" role="img" aria-label="Chu"></design-art>
+<design-art src="assets/mobile/cursor.svg" class="m-layer" style="--x:238;--y:358;--w:82.5;--h:82.499" aria-hidden="true" id="mobile-cursor"></design-art>
 </section>
 </main>
 </body>
